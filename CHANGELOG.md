@@ -2,6 +2,20 @@
 
 Notable changes to ATIV are recorded here using a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) style and [Semantic Versioning](https://semver.org/).
 
+## [0.2.13] — 2026-11-27
+
+### Fixed
+
+- Reject zero and negative video dimensions before the engine prepares a preview or export.
+- Deliver accessible status announcements on Qt versions earlier than 6.8.
+- Ignore progress events from superseded macOS transcription requests.
+
+### Changed
+
+- Speed up macOS caption previews for long transcripts and cache checks for usable word timings.
+- Read transcription helper responses in chunks to reduce the overhead of large responses.
+- Refresh locked Rust dependencies and the dependency inventory.
+
 ## [0.2.12] — 2026-11-19
 
 ### Fixed

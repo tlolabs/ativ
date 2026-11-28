@@ -134,6 +134,8 @@ fn run() -> ativ_core::Result<()> {
             Ok(())
         }
         "preview" => {
+            let width = parsed.required_u32("width")?;
+            let height = parsed.required_u32("height")?;
             let renderer = Renderer::new(tools(&parsed, &token)?);
             let events = JsonEvents::new();
             renderer.preview(
@@ -141,8 +143,8 @@ fn run() -> ativ_core::Result<()> {
                     image: parsed.required_path("image")?,
                     output: parsed.required_path("output")?,
                     settings: RenderSettings {
-                        width: parsed.required_u32("width")?,
-                        height: parsed.required_u32("height")?,
+                        width,
+                        height,
                         composition: Composition::Fitted,
                         flip_horizontal: parsed.flags.contains("flip-horizontal"),
                         flip_vertical: parsed.flags.contains("flip-vertical"),
@@ -169,13 +171,15 @@ fn run() -> ativ_core::Result<()> {
                     ));
                 }
             };
+            let width = parsed.required_u32("width")?;
+            let height = parsed.required_u32("height")?;
             let renderer = Renderer::new(tools(&parsed, &token)?);
             let request = RenderRequest {
                 image: parsed.required_path("image")?,
                 audio: parsed.required_path("audio")?,
                 output: parsed.required_path("output")?,
-                width: parsed.required_u32("width")?,
-                height: parsed.required_u32("height")?,
+                width,
+                height,
                 audio_bitrate: parsed.text("audio-bitrate")?.unwrap_or("128k").to_owned(),
                 fps: parsed.text("fps")?.map_or(Ok(30), |value| {
                     value.parse::<u32>().map_err(|_| {
@@ -313,7 +317,8 @@ impl Arguments {
     fn required_u32(&self, name: &str) -> ativ_core::Result<u32> {
         self.text(name)?
             .ok_or_else(|| AtivError::InvalidInput(format!("--{name} is required.")))?
-            .parse()
+            .parse::<std::num::NonZeroU32>()
+            .map(std::num::NonZeroU32::get)
             .map_err(|_| AtivError::InvalidInput(format!("--{name} must be a positive integer.")))
     }
 }
@@ -541,6 +546,16 @@ mod tests {
         }
         assert_eq!(number(Some(0.0)), "0");
         assert_eq!(number(Some(1.25)), "1.25");
+    }
+
+    #[test]
+    fn parser_requires_positive_dimensions() {
+        for value in ["0", "-1", "hello", "4294967296"] {
+            let args = Arguments::parse(["--width", value].map(OsString::from)).unwrap();
+            assert!(args.required_u32("width").is_err(), "accepted {value}");
+        }
+        let args = Arguments::parse(["--width", "1920"].map(OsString::from)).unwrap();
+        assert_eq!(args.required_u32("width").unwrap(), 1920);
     }
 
     #[test]

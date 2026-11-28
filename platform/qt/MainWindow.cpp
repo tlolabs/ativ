@@ -681,7 +681,8 @@ void MainWindow::setStatus(const QString &message, bool announce) {
     if (status->text() == message && !announce) return;
     status->setText(message);
     if (announce) {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+        // The announcement event was added in Qt 6.8; older builds use NameChanged below.
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
         QAccessibleAnnouncementEvent event(status, message);
         event.setPoliteness(QAccessible::AnnouncementPoliteness::Polite);
         QAccessible::updateAccessibility(&event);

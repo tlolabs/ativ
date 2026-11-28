@@ -26,7 +26,9 @@ final class TranscriptionStore: ObservableObject {
     @Published var alignmentModelID = "qwen3-forced-aligner-0.6b-4bit"
     @Published var language = ""
     @Published private(set) var sourceURL: URL?
-    @Published private(set) var document: TranscriptionDocument?
+    @Published private(set) var document: TranscriptionDocument? {
+        didSet { transcriptHasWordTiming = Self.hasCompleteWordTiming(document) }
+    }
     @Published private(set) var sourceMatchesDocument = false
     @Published private(set) var isBusy = false { didSet { workStateChanged?() } }
     @Published private(set) var status = "Local transcription"
@@ -35,7 +37,7 @@ final class TranscriptionStore: ObservableObject {
     @Published var selectedSegment = 0
     @Published private(set) var segmentDrafts: [Int: String] = [:]
     @Published private(set) var hasUnsavedChanges = false
-    @Published private(set) var cues: [JSONValue] = []
+    @Published private var cuePreview = TranscriptionCuePreview()
     @Published var previewTime = 0.0
     @Published var maximumWords = 6
     @Published var maximumCharacters = 42
@@ -56,10 +58,12 @@ final class TranscriptionStore: ObservableObject {
     private var sourceTask: Task<Void, Never>?
     private var sourceGeneration = UUID()
     private var operationID = UUID()
+    private var activeHelperRequestID: UUID?
     private var operationSourceGeneration: UUID?
     private var closed = false
     private var cancelling = false
     private var committedUnsavedChanges = false
+    private var transcriptHasWordTiming = false
     private var savedCaptionPreferences: JSONValue?
     private var lastCaptionPreferences: JSONValue?
     private var subtitleSRT = ""
@@ -83,8 +87,11 @@ final class TranscriptionStore: ObservableObject {
     }
     var hasPendingTextEdits: Bool { !segmentDrafts.isEmpty }
     var hasTranscript: Bool { document != nil }
-    var hasWordTiming: Bool {
-        guard document != nil, !hasPendingTextEdits else { return false }
+    var hasWordTiming: Bool { transcriptHasWordTiming && !hasPendingTextEdits }
+
+    private static func hasCompleteWordTiming(_ document: TranscriptionDocument?) -> Bool {
+        guard let document else { return false }
+        let segments = document.transcript["segments"]?.arrayValue ?? []
         return segments.allSatisfy { segment in
             let text = segment["text"]?.stringValue ?? ""
             if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return true }
@@ -99,13 +106,9 @@ final class TranscriptionStore: ObservableObject {
         capability.isSupported && sourceURL != nil && document != nil && sourceMatchesDocument && !isBusy
             && models.first(where: { $0.id == alignmentModelID })?.installed == true
     }
-    var previewDuration: Double { max(1, cues.compactMap { $0["endSeconds"]?.doubleValue }.max() ?? 1) }
-    var activeCue: JSONValue? {
-        cues.first { cue in
-            guard let start = cue["startSeconds"]?.doubleValue, let end = cue["endSeconds"]?.doubleValue else { return false }
-            return previewTime >= start && previewTime < end
-        }
-    }
+    var cues: [JSONValue] { cuePreview.cues }
+    var previewDuration: Double { cuePreview.duration }
+    var activeCue: JSONValue? { cuePreview.activeCue(at: previewTime) }
 
     func setSource(_ url: URL?) {
         guard sourceURL != url || closed else { return }
@@ -418,9 +421,14 @@ final class TranscriptionStore: ObservableObject {
     private func run(_ request: [String: JSONValue], id: UUID) async throws -> JSONValue {
         try check(id)
         let generation = operationSourceGeneration
+        // One user operation can run several helpers. A queued callback from
+        // an earlier request must not overwrite the active helper's progress.
+        let requestID = UUID()
+        activeHelperRequestID = requestID
+        defer { if activeHelperRequestID == requestID { activeHelperRequestID = nil } }
         let result = try await runner(.object(request)) { [weak self] event in
             Task { @MainActor in
-                guard let self, self.operationID == id, self.isBusy,
+                guard let self, self.operationID == id, self.activeHelperRequestID == requestID, self.isBusy,
                       generation.map({ self.sourceGeneration == $0 }) ?? true,
                       !self.closed, !self.cancelling else { return }
                 if let message = event["message"]?.stringValue { self.status = message }
@@ -477,14 +485,14 @@ final class TranscriptionStore: ObservableObject {
         }
         guard let srt = result["srt"]?.stringValue, let vtt = result["webVTT"]?.stringValue,
               let cues = result["cues"]?.arrayValue else { throw StoreError.invalidResult }
-        self.cues = cues
+        cuePreview = TranscriptionCuePreview(cues)
         subtitleSRT = srt
         subtitleVTT = vtt
         captionsNeedRefresh = false
         previewTime = min(previewTime, previewDuration)
     }
 
-    private func invalidateCaptions() { captionsNeedRefresh = true; cues = []; subtitleSRT = ""; subtitleVTT = "" }
+    private func invalidateCaptions() { captionsNeedRefresh = true; cuePreview = TranscriptionCuePreview(); subtitleSRT = ""; subtitleVTT = "" }
 
     private func updateUnsavedState() {
         hasUnsavedChanges = document != nil && (committedUnsavedChanges || hasPendingTextEdits

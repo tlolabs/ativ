@@ -77,6 +77,36 @@ final class TranscriptionClientTests: XCTestCase {
         let value = try await TranscriptionClient(testExecutable: helper).run(request: .object([:]))
         XCTAssertEqual(value["value"], .string(text))
     }
+    func testFragmentedResultFollowedByCompleteProgressLines() async throws {
+        let root = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let text = String(repeating: "完成🎙 ", count: 4096)
+        var response = Data()
+        for event in [
+            JSONValue.object(["event": .string("progress"), "message": .string("before")]),
+            .object(["event": .string("result"), "value": .string(text)]),
+            .object(["event": .string("progress"), "message": .string("after")])
+        ] {
+            response.append(try JSONEncoder().encode(event))
+            response.append(10)
+        }
+        let helper = try executable("/bin/cat \"$0.response\"\n", in: root)
+        try response.write(to: URL(fileURLWithPath: helper.path + ".response"))
+        let initial = expectation(description: "progress before fragmented result")
+        let final = expectation(description: "progress after fragmented result")
+        let client = TranscriptionClient(testExecutable: helper)
+        let value = try await client.run(request: .object([:])) { event in
+            switch event["message"]?.stringValue {
+            case "before": initial.fulfill()
+            case "after": final.fulfill()
+            default: XCTFail("Unexpected progress event")
+            }
+        }
+        await fulfillment(of: [initial, final], timeout: 1, enforceOrder: true)
+        XCTAssertEqual(value["value"], .string(text))
+        XCTAssertFalse(client.hasPendingWork)
+    }
+
     func testCancellationAwaitsCleanupAndIdle() async throws {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }

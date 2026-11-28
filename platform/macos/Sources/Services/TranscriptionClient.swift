@@ -215,6 +215,8 @@ private final class TranscriptionProcessOperation: @unchecked Sendable {
                 diagnostics.append(data)
             }
         }
+        let responseChunkBytes = 16 * 1024
+        let decoder = JSONDecoder()
         var pending = Data()
         var result: JSONValue?
         var responseError: Error?
@@ -222,7 +224,7 @@ private final class TranscriptionProcessOperation: @unchecked Sendable {
         func consumeLine(_ line: Data) {
             guard responseError == nil, !line.isEmpty else { return }
             do {
-                let event = try JSONDecoder().decode(JSONValue.self, from: line)
+                let event = try decoder.decode(JSONValue.self, from: line)
                 switch event["event"]?.stringValue {
                 case "progress": progress(event)
                 case "result":
@@ -234,7 +236,7 @@ private final class TranscriptionProcessOperation: @unchecked Sendable {
             } catch { responseError = error }
         }
         while true {
-            let chunk = stdout.fileHandleForReading.readData(ofLength: 16 * 1024)
+            let chunk = stdout.fileHandleForReading.readData(ofLength: responseChunkBytes)
             if chunk.isEmpty { break }
             var start = chunk.startIndex
             while start < chunk.endIndex {
@@ -242,18 +244,25 @@ private final class TranscriptionProcessOperation: @unchecked Sendable {
                 let end = newline ?? chunk.endIndex
                 if !discardLine {
                     let bytes = chunk[start..<end]
-                    if bytes.count <= TranscriptionClient.maximumLineBytes - pending.count {
-                        pending.append(bytes)
-                    } else {
+                    if bytes.count > TranscriptionClient.maximumLineBytes - pending.count {
                         pending.removeAll(keepingCapacity: false)
                         discardLine = true
                         responseError = TranscriptionClientError.invalidResponse("The transcription helper exceeded the 32 MiB response limit.")
                         lock.withLock { if child.isRunning { child.terminate() } }
+                    } else if pending.isEmpty, newline != nil {
+                        // Decode complete lines directly from the read chunk.
+                        consumeLine(bytes)
+                    } else {
+                        pending.append(bytes)
+                        if newline != nil {
+                            consumeLine(pending)
+                            // Don't retain a multi-MiB fragmented result while
+                            // draining subsequent output and waiting for exit.
+                            pending.removeAll(keepingCapacity: pending.count <= responseChunkBytes)
+                        }
                     }
                 }
                 guard let newline else { break }
-                if !discardLine { consumeLine(pending) }
-                pending.removeAll(keepingCapacity: true)
                 discardLine = false
                 start = chunk.index(after: newline)
             }
