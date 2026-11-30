@@ -10,7 +10,7 @@ Do not automatically retry the same release tag in scheduled CI. Preserve tests 
 
 ## Owner-directed weekly smoke CI
 
-Automatic CI runs once weekly on Sunday mornings Pacific time (16:17 UTC, 08:17 PST / 09:17 PDT), and native work runs only for a new stable `vMAJOR.MINOR.PATCH` source-release tag that has not already been attempted. Run only native Linux and Windows x86_64/arm64 compilation and basic smoke tests. Do not run macOS CI, push/PR/tag-triggered CI, automatic retries, full diagnostic suites, or unrelated diagnostic jobs on the scheduled path. Retain broader tests and macOS signing tools for deliberate local use. CI remains diagnostic and nonblocking; do not add required checks or approval gates.
+Automatic CI runs once weekly on Monday mornings Pacific time (16:17 UTC, 08:17 PST / 09:17 PDT), and native work runs only for a new stable `vMAJOR.MINOR.PATCH` source-release tag that has not already been attempted. Run only native Linux and Windows x86_64/arm64 compilation and basic smoke tests. Do not run macOS CI, push/PR/tag-triggered CI, automatic retries, full diagnostic suites, or unrelated diagnostic jobs on the scheduled path. Retain broader tests and macOS signing tools for deliberate local use. CI remains diagnostic and nonblocking; do not add required checks or approval gates.
 
 Owner clarification (2026-11-12): the weekly native Windows/Linux jobs package
 and publish successful platform direct downloads to the matching existing
