@@ -21,7 +21,6 @@ Observed job runtime sums nonnegative job completion minus start times across al
 | ativ | Recipe 7 host qualification (no publication)<br>`.github/workflows/recipe7-qualification.yml` | removed_from_default_branch / active | workflow_dispatch, push | macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm, windows-11-arm, windows-2025 | 4 | 3 / 3 | 137.2 | {"push":3} |
 | ativ | Report CI/CD failures<br>`.github/workflows/report-ci-failures.yml` | current_yaml / active | workflow_run, schedule, workflow_dispatch | ubuntu-24.04 | 1 | 41 / 41 | 8.1 | {"schedule":2,"workflow_run":38,"workflow_dispatch":1} |
 | ativ | Retry failed verification workflows<br>`.github/workflows/retry-failed-verification.yml` | current_yaml / active | workflow_run | ubuntu-24.04 | 1 | 17 / 17 | 0.1 | {"workflow_run":17} |
-| ativ | Sign Windows portable packages with Azure<br>`.github/workflows/sign-windows.yml` | current_yaml / active | workflow_dispatch | windows-11-arm, windows-2025 | 2 | 0 / 0 | 0.0 | {} |
 | ativ | Verify locally notarized Mac qualification packages<br>`.github/workflows/verify-macos.yml` | current_yaml / active | workflow_dispatch | macos-15, macos-15-intel | 1 | 0 / 0 | 0.0 | {} |
 | ativ | Dependabot Updates<br>`dynamic/dependabot/dependabot-updates` | managed / active | managed/unknown | Linux | unknown | 27 / 27 | 23.4 | {"dynamic":27} |
 | ativ | Dependency Graph<br>`dynamic/dependabot/update-graph` | managed / active | managed/unknown | Linux | unknown | 1 / 1 | 0.6 | {"dynamic":1} |
@@ -34,7 +33,7 @@ Observed job runtime sums nonnegative job completion minus start times across al
 3. **The configured publisher workflow-run name is malformed:** `[Native build, test, and package]` parses as three names (`Native build`, `test`, `and package`), not the actual `Native build, test, and package`. Requested/completed native events therefore do not match. Observed publisher runs were four pushes and two dispatches, zero workflow-run events. Correcting the quoting while retaining push + requested + completed creates up to three launch opportunities; SHA concurrency serializes, but does not deduplicate, them. Those duplicates are a future risk, not observed waste.
 4. Native completion → first-party first-attempt failure-only retry of failed jobs, plus failure reporter. Retry-workflow completion → another reporter; retried native completion → another reporter and usually skipped retry-workflow record. Publication completion also triggers reporting. Retry cap prevents loops; skipped records are not billable work estimates.
 5. Failure reporter runs daily at `06:17 UTC` and manually, without concurrency. Its Python monitored-name set still lists `Publish recovered platform artifacts`, but actual publisher name is `Publish independently verified native platforms`. Repair this omission before thinning report triggers. The script only scans the latest 100 runs and first-page branch/tag/security listings, which can hide current failures during heavy activity.
-6. Mac notarized qualification, Azure Windows signing and Linux attestation are manual, acquire exact same-commit native artifacts, and verify final derivatives on target architectures. These checks are required derivative validation rather than duplicate original compilation. Windows/Linux prepare once, then verify on two native targets; Mac directly verifies on two native targets.
+6. Mac notarized qualification and Linux attestation are manual, acquire exact same-commit native artifacts, and verify final derivatives on target architectures. These checks are required derivative validation rather than duplicate original compilation. Linux prepares once and verifies on two native targets; Mac directly verifies on two native targets.
 
 `workflow_run` chains depend on exact upstream workflow names. `workflow_call` jobs execute within their caller. Default `GITHUB_TOKEN` repository writes generally do not recursively trigger push/release workflows; dispatch events and other credentials can behave differently. See [GitHub event behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows).
 
@@ -472,7 +471,6 @@ current_yaml; [source](https://github.com/tlolabs/ativ/blob/main/.github/workflo
     "workflow_run": {
       "workflows": [
         "Native build, test, and package",
-        "Sign Windows portable packages with Azure",
         "Verify locally notarized Mac qualification packages",
         "Attest and verify native Linux AppImages",
         "CodeQL",
@@ -521,55 +519,6 @@ current_yaml; [source](https://github.com/tlolabs/ativ/blob/main/.github/workflo
     "retry-once": {
       "runs-on": "ubuntu-24.04",
       "if": "github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 2 && github.event.workflow_run.head_repository.full_name == github.repository"
-    }
-  }
-}
-```
-
-### tlolabs/ativ — Sign Windows portable packages with Azure
-
-current_yaml; [source](https://github.com/tlolabs/ativ/blob/main/.github/workflows/sign-windows.yml).
-
-```json
-{
-  "file": ".github/workflows/sign-windows.yml",
-  "on": {
-    "workflow_dispatch": {
-      "inputs": {
-        "native_run": {
-          "description": "Successful native Windows qualification run for this exact commit",
-          "required": true,
-          "type": "string"
-        }
-      }
-    }
-  },
-  "concurrency": null,
-  "jobs": {
-    "sign": {
-      "runs-on": "windows-2025"
-    },
-    "verify-native": {
-      "name": "Verify signed Windows ${{ matrix.target }}",
-      "runs-on": "${{ matrix.runner }}",
-      "strategy": {
-        "fail-fast": false,
-        "matrix": {
-          "include": [
-            {
-              "runner": "windows-2025",
-              "target": "windows-x86_64",
-              "label": "x64"
-            },
-            {
-              "runner": "windows-11-arm",
-              "target": "windows-arm64",
-              "label": "arm64"
-            }
-          ]
-        }
-      },
-      "needs": "sign"
     }
   }
 }

@@ -27,7 +27,7 @@ An initial Linux x64 attempt in the final run failed in AVID Core's `concurrent_
 
 ## Release gates
 
-This is not a claim of production signing or manual accessibility certification. Apple Developer ID/notary secrets remain required to execute the signing/notarization branch. Windows Authenticode wiring is present but certificate-dependent execution remains unverified. Manual VoiceOver/Narrator/Orca, light/dark/system appearance, display scaling, minimum-OS runtime, and real older-to-newer authenticated upgrade acceptance remain on the [matrix](acceptance-matrix.md).
+This is not a claim of production signing or manual accessibility certification. Apple Developer ID/notary secrets remain required to execute the signing/notarization branch. Windows portable ZIPs are direct downloads. Manual VoiceOver/Narrator/Orca, light/dark/system appearance, display scaling, minimum-OS runtime, and real older-to-newer authenticated upgrade acceptance remain on the [matrix](acceptance-matrix.md).
 
 Interactive local inspection first encountered a computer-use service error and later a locked Mac. The user must unlock it to continue that verification. No release tag was created and no new public release was published during build-only validation. The release workflow and signed metadata generation were tested without publishing a release.
 

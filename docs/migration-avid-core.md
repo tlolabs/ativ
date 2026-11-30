@@ -88,7 +88,7 @@ macOS results:
 - Intel macOS and minimum-OS runtime verification remain pending. Only the local Apple Silicon app was built/launched/packaged.
 - Windows 10 1809+ x64/ARM64 and GTK Linux x86_64/ARM64 packaging/runtime tests need their native runners. This host lacks their native SDK/toolkit/runtime environment. GNU cross-target Rust checks do not establish MSVC/ARM64 packaging, native UI behavior, Windows file-locking/overwrite behavior, or Linux desktop installation.
 - Other platform FFmpeg artifacts have not been locally standardized or certified. Run the new capability gate and shared/host media suites on every target before selecting common distribution inputs.
-- Developer ID/notarization, Windows Authenticode, clean-machine installs, low-disk/read-only destinations, remote filesystem behavior, and the full manual acceptance matrix remain release gates. The local macOS artifacts are ad-hoc signed verification builds.
+- Developer ID/notarization, clean-machine installs, low-disk/read-only destinations, remote filesystem behavior, and the full manual acceptance matrix remain release gates. The local macOS artifacts are ad-hoc signed verification builds.
 - No commits were pushed and no release was published by this task.
 
 Next: finish thorough ATIV native verification, then perform the separate EnCAP Video migration. Its existing macOS FFmpeg recipe needs the common build's software video encoders, not an additional executable pair.

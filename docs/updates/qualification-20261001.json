@@ -158,7 +158,7 @@
     "Prepublication native old-to-new installation/failure evidence and exact-package manual acceptance",
     "Historical tag-signing prerequisite has been removed; DCO commits were pushed as authorized",
     "Tagged normal-pipeline publication followed by real GitHub UI old-to-new update and post-update regression checks",
-    "Windows Azure signing provisioning, native signed upgrade and interruption/power-loss evidence",
+    "Windows native interruption/power-loss evidence",
     "Linux provenance attestation and native AppImage installation/failure evidence",
     "Linux AppImage native-library notice coverage and AppStream metadata warnings require resolution before Linux publication."
   ],

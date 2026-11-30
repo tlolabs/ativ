@@ -168,4 +168,4 @@ Persistent working record for the autonomous review, repair, refactoring, optimi
 
 - **Interactive Visual Testing**: Running in a headless terminal environment; interactive GUI inspection (screen readers, physical mouse interaction, OS display scaling changes) was validated through automated launch, verification scripts, and synthetic smoke media rather than live human interaction.
 - **Windows / Linux Native GUI Runtimes**: Validated via cross-target compilation checks and code audits; Windows WinUI 3 and Linux GTK 4 execution require their respective native host operating systems.
-- **Production Apple Developer ID / Windows Authenticode**: Production code signing and notarization require private Apple and Microsoft developer credentials and are designed to run in official release pipelines. Local testing used valid ad-hoc codesigning.
+- **Production Apple Developer ID**: Distribution signing and notarization require Apple credentials. Local testing used ad-hoc macOS signing.

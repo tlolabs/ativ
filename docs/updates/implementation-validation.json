@@ -62,7 +62,7 @@
     "Windows portable directory swap still requires a crash-recovery bootstrapper or installer before production qualification.",
     "Actual authenticated older-to-newer native installs and restart/failure tests have not been run on any target.",
     "EnCAP has active concurrent adapter, packaging, release and documentation edits; shared snapshot and qualification interfaces need reconciliation.",
-    "Production signing/release credentials were not provisioned or validated by this task; existing documentation reports Windows signing service provisioning outstanding."
+    "Production signing/release credentials were not provisioned or validated by this task."
   ],
   "release_actions": "No tags/releases/assets published or modified. No secrets read, exported or rotated."
 }

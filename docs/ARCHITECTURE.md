@@ -51,7 +51,7 @@ ATIV distinguishes package authentication from local checksum verification:
 1. **Package Authentication and Supply Chain Roots**:
    - Initial acquisition of AVID Core media runtimes is authenticated through GitHub release attestations bound to the Core publisher workflow, exact source commit SHA, and pinned target hashes in `runtime/platform-runtimes.json`.
    - Production updates are cryptographically authenticated before execution or staging (Ed25519 signatures in Sparkle for macOS, cryptographic update manifest verification in `ativ-update` for Windows/Linux). Unsigned downloads are never permitted in authenticated feeds.
-   - Operating system platform trust roots provide distribution-level integrity: Apple Developer ID / Gatekeeper and notarization on macOS; Microsoft Authenticode on Windows; and AppImage SHA-256 digests and release provenance on Linux.
+   - Operating system platform trust roots provide distribution-level integrity: Apple Developer ID / Gatekeeper and notarization on macOS; package checksums and verified native direct-download provenance on Windows; and AppImage SHA-256 digests and release provenance on Linux.
 
 2. **Local Checksum Verification and Boundaries**:
    - `ativ-engine` performs local checksum validation against compile-time pinned constants (`PLATFORMS`, `LEGACY`, `CORE_SPEC`, checksum manifests) and package metadata (`SHA256SUMS`, `signed-payload.json`, `ativ-runtime.json`).

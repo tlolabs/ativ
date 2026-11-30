@@ -1,6 +1,6 @@
 # Code signing policy
 
-Tagged direct-download packages may be published after each target passes native functional, integrity, dependency, identity, and provenance verification. macOS app packages require Developer ID signing, notarization acceptance and a validated stapled ticket. Windows Authenticode remains optional until configured. Release notes must identify unsigned or unnotarized packages and omitted targets. Failed or unverified artifacts are never published.
+Tagged direct-download packages may be published after each target passes native functional, integrity, dependency, identity, and provenance verification. macOS app packages require Developer ID signing, notarization acceptance and a validated stapled ticket. macOS is the primary platform; Windows and Linux are best effort. Windows direct downloads are unsigned. Release notes must identify unsigned or unnotarized packages and omitted targets. Failed or unverified artifacts are never published.
 
 Authenticated update feeds remain separate. Keep the installed update verification keys, signed update metadata, Sparkle checks, Windows executable signature checks where the update contract requires them, and rollback/integrity protections. An unsigned direct-download package must not be placed on a signed update feed.
 

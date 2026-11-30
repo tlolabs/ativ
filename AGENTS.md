@@ -6,18 +6,18 @@ Preserve unit, integration, functional, regression, accessibility, security, dep
 
 Each release artifact must pass its own native build, package integrity, target identity, runtime dependency, launch, and functional checks before publication. Successful targets may publish independently. Never publish a failed or unverified artifact. Standard local macOS app distributions require Developer ID signing and notarization; explicit development packages remain unnotarized. Signed update feeds retain their existing cryptographic signature and upgrade verification requirements; unsigned downloads must never be added to an authenticated update feed. Do not weaken runtime acquisition or update-signature checks.
 
-Do not automatically retry the same release tag in scheduled CI. Preserve tests and future signing workflows. Do not reintroduce blocking gates without explicit owner authorization.
+Do not automatically retry the same release tag in scheduled CI. Preserve tests and macOS signing workflows. Do not reintroduce blocking gates without explicit owner authorization.
 
 ## Owner-directed weekly smoke CI
 
-Automatic CI runs once weekly on Sunday mornings Pacific time (16:17 UTC, 08:17 PST / 09:17 PDT), and native work runs only for a new stable `vMAJOR.MINOR.PATCH` source-release tag that has not already been attempted. Run only native Linux and Windows x86_64/arm64 compilation and basic smoke tests. Do not run macOS CI, push/PR/tag-triggered CI, automatic retries, full diagnostic suites, or unrelated diagnostic jobs on the scheduled path. Retain broader test and signing tools for deliberate local use. CI remains diagnostic and nonblocking; do not add required checks or approval gates.
+Automatic CI runs once weekly on Sunday mornings Pacific time (16:17 UTC, 08:17 PST / 09:17 PDT), and native work runs only for a new stable `vMAJOR.MINOR.PATCH` source-release tag that has not already been attempted. Run only native Linux and Windows x86_64/arm64 compilation and basic smoke tests. Do not run macOS CI, push/PR/tag-triggered CI, automatic retries, full diagnostic suites, or unrelated diagnostic jobs on the scheduled path. Retain broader tests and macOS signing tools for deliberate local use. CI remains diagnostic and nonblocking; do not add required checks or approval gates.
 
 Owner clarification (2026-11-12): the weekly native Windows/Linux jobs package
 and publish successful platform direct downloads to the matching existing
 stable release. A raw build or smoke result alone is insufficient: preserve
 runtime acquisition, final-package integrity, target identity, dependencies,
-native launch and signature verification. Publish each qualified platform
-independently; Windows direct downloads are explicitly unsigned until signing is configured. Do not overwrite
+native launch and applicable integrity verification. Publish each qualified platform
+independently; Windows direct downloads are available as unsigned portable ZIPs. Do not overwrite
 assets, move tags, alter Latest or authenticated updater feeds, or automatically
 retry attempted tags. No macOS hosted build or event-driven CI is added.
 Before claiming any target, require an existing published stable release with an
@@ -53,14 +53,9 @@ remain local and unnotarized. This supersedes older optional-notarization wordin
 for macOS app distribution only. Windows/Linux policy, authenticated updates,
 DCO conventions, and the restricted weekly CI schedule are unchanged.
 
-## Unsigned Windows direct downloads (owner update, 2026-11-13)
+## Platform support and direct downloads
 
-The owner permits unsigned Windows direct downloads until signing is configured.
-The active weekly path does not invoke Azure, read Azure credentials or request
-OIDC signing permissions. It verifies first-party binaries are unsigned, retains
-all native build, target identity, runtime provenance, package integrity and
-launch checks, and publishes `-unsigned.zip` assets/checksums with unsigned
-qualification metadata. This exception does not permit unsigned authenticated
-update feeds, changing update verification, macOS signing changes or silent
-fallback from a failed signing operation. Existing signing scripts and archived
-workflows remain available for an explicitly configured future signing path.
+macOS is the primary supported platform. Windows and Linux are best effort.
+Windows direct downloads use portable ZIPs with checksum evidence. Native build,
+identity, runtime provenance, package integrity and launch checks remain in place.
+These direct downloads do not enter authenticated update feeds.

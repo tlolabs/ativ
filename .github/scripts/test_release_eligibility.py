@@ -15,8 +15,7 @@ import publish_weekly_assets as publisher
 from test_weekly_release_smoke import FakeAPI, SHA, URL, PATTERN, TARGETS, item
 from test_publish_weekly_assets import mac_asset, stable_release
 
-READY = {'ATIV_UPDATE_PUBLIC_KEY': base64.b64encode(bytes(32)).decode(),
-         'ATIV_WINDOWS_SIGNING_READY': 'true'}
+READY = {'ATIV_UPDATE_PUBLIC_KEY': base64.b64encode(bytes(32)).decode()}
 
 
 class ReleaseAPI(FakeAPI):
@@ -89,11 +88,10 @@ class Eligibility(unittest.TestCase):
         # Nonempty means held, even the literal "false". No implicit unholding.
         self.assert_ineligible(env={**READY,'ATIV_WEEKLY_RELEASE_HOLD':'false'}, reason='repository_hold')
 
-    def test_missing_azure_does_not_block_explicitly_unsigned_windows(self):
-        for readiness in ('', 'false', 'True', None):
-            matrix,summary=select(ReleaseAPI(),{**READY,'ATIV_WINDOWS_SIGNING_READY':readiness})
-            self.assertEqual([i['target'] for i in matrix['include']], TARGETS)
-            self.assertEqual(summary['ineligible'],0)
+    def test_direct_download_windows_targets_need_no_extra_configuration(self):
+        matrix,summary=select(ReleaseAPI(),READY)
+        self.assertEqual([i['target'] for i in matrix['include']], TARGETS)
+        self.assertEqual(summary['ineligible'],0)
 
     def test_invalid_update_key_skips_all(self):
         for key in ('', 'not base64', base64.b64encode(bytes(31)).decode()):
@@ -205,12 +203,9 @@ class PublisherRaces(unittest.TestCase):
         self.assertIn('--require-publication --claim',workflow)
         self.assertIn("- cron: '17 16 * * 0'",workflow)
         self.assertNotIn('workflow_dispatch:',workflow)
-        self.assertNotIn('azure/',workflow)
-        self.assertNotIn('AZURE_',workflow)
         self.assertNotIn('id-token:',workflow)
-        self.assertIn("Get-AuthenticodeSignature",workflow)
-        self.assertIn("$signature.Status -ne 'NotSigned'",workflow)
-        self.assertIn('script/validate_package.py',workflow)
+        self.assertIn("python script/validate_package.py",workflow)
+        self.assertIn("Missing first-party executable:",workflow)
         self.assertIn('Smoke-test the extracted Windows application',workflow)
 
 if __name__=='__main__':unittest.main()

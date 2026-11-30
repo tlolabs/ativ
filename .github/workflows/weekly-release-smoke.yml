@@ -274,15 +274,14 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./script/package_windows.ps1 -Architecture $env:BUILD_ARCH
-      - name: Verify explicitly unsigned Windows package
+      - name: Verify Windows package identity and runtime
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $root = "build/windows-$env:BUILD_ARCH/publish"
           foreach ($name in @('ATIV.exe', 'ativ-engine.exe', 'ativ-update.exe', 'ativ-portable-update.exe')) {
-            $signature = Get-AuthenticodeSignature -LiteralPath (Join-Path $root $name)
-            if ($signature.Status -ne 'NotSigned') { throw "Expected explicitly unsigned first-party binary: $name" }
+            if (!(Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)) { throw "Missing first-party executable: $name" }
           }
           # Package/runtime integrity and authenticated runtime acquisition remain mandatory.
           python script/validate_package.py $root "windows-$($env:BUILD_ARCH.ToLowerInvariant())"

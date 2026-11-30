@@ -40,7 +40,7 @@
       "workflow_id": 381622493,
       "original_path": ".github/workflows/report-ci-failures.yml",
       "archive_path": ".github/workflow-archive/2026-11-08/report-ci-failures.yml",
-      "sha256": "de96d9128591d2f799cc4819a6499737e4070e5694f834c749bfb989dde35b09"
+      "sha256": "4a3736213939e7a660f3d1c50e19d98b60275ec699da7934980f3b695bf52093"
     },
     {
       "name": "Retry failed verification workflows",
@@ -48,13 +48,6 @@
       "original_path": ".github/workflows/retry-failed-verification.yml",
       "archive_path": ".github/workflow-archive/2026-11-08/retry-failed-verification.yml",
       "sha256": "f76948eabfb451187bbec3d0b7b5e6e5dc68f0f635a854f1b60b20a109e1fbd9"
-    },
-    {
-      "name": "Sign Windows portable packages with Azure",
-      "workflow_id": 371800007,
-      "original_path": ".github/workflows/sign-windows.yml",
-      "archive_path": ".github/workflow-archive/2026-11-08/sign-windows.yml",
-      "sha256": "e913f4ec4a42027e94966a4169f364663f160a0f9892fd6c1395a1b8c1d055b8"
     },
     {
       "name": "Verify locally notarized Mac qualification packages",

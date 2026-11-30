@@ -14,7 +14,6 @@ from pathlib import Path
 TITLE = "[CI/CD] Consolidated failure report"
 MONITORED_WORKFLOWS = {
     "Native build, test, and package",
-    "Sign Windows portable packages with Azure",
     "Verify locally notarized Mac qualification packages",
     "Attest and verify native Linux AppImages",
     "CodeQL",

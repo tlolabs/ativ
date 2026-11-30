@@ -4,7 +4,6 @@ on:
   workflow_run:
     workflows:
       - Native build, test, and package
-      - Sign Windows portable packages with Azure
       - Verify locally notarized Mac qualification packages
       - Attest and verify native Linux AppImages
       - CodeQL

@@ -6,7 +6,6 @@ ATIV's pipeline builds and tests six native targets and publishes passing artifa
 
 This historical document describes the release process before Core integration. The current policy requires an annotated stable tag matching `Cargo.toml`; it does not require a cryptographic tag signature. Existing tags remain historical records; do not move or rewrite them.
 
-The pipeline still needs Azure Artifact Signing for Windows, release provenance attestations for Linux AppImages, and a release path for beta/RC tags. Stable target jobs request GitHub/Sigstore attestations for passing artifacts before upload. Do not describe unqualified artifacts as production ready. A CycloneDX SBOM and `SHA256SUMS` are generated for releases; review the final package contents and notices for every target.
 
 ## Reference and adaptations
 
@@ -26,14 +25,11 @@ Set these in the ATIV repository's GitHub Actions settings, never in source cont
 | `MACOS_NOTARY_APPLE_ID` | Secret | Apple notarization account |
 | `MACOS_NOTARY_PASSWORD` | Secret | App-specific notarization password |
 | `MACOS_NOTARY_TEAM_ID` | Secret | Apple Developer team |
-| `WINDOWS_CERTIFICATE_BASE64` | Secret, optional | Authenticode PFX |
-| `WINDOWS_CERTIFICATE_PASSWORD` | Secret, optional | PFX password |
 
 The initial ATIV update-signing secret and public variable were configured during this migration. `script/configure_update_keys.py` supports first-time setup and refuses to replace existing keys.
 
 Keep a protected offline backup of the Ed25519 seed. A missing update key fails authenticated feed generation. Never replace a deployed verification key without an explicit rotation/migration plan. The same key may sign separate channel payloads; clients enforce the signed channel. Public keys are not secrets.
 
-Windows unsigned development builds work without a certificate; supplying the certificate enables executable and installer signing with timestamp verification. macOS stable tags require Developer ID/notary credentials. The macOS app is notarized and stapled before the final ZIP is created. Sparkle nested code is signed inside-out. The ZIP contains the stapled app.
 
 ## Configure macOS signing from a local certificate
 
