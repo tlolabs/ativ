@@ -1,0 +1,10 @@
+{
+  "bundles": {
+    "com.tlolabs.ativ": {
+      "zip": {
+        "arm64": "ATIV-{version}-macos-arm64.zip",
+        "x86_64": "ATIV-{version}-macos-intel.zip"
+      }
+    }
+  }
+}
