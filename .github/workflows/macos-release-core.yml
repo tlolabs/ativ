@@ -1,0 +1,73 @@
+name: Verify, notarize, and publish a Mac package
+
+on:
+  workflow_call:
+    inputs:
+      draft_id:
+        type: string
+        required: true
+      receipt_sha256:
+        type: string
+        required: true
+    secrets:
+      MACOS_NOTARY_APPLE_ID:
+        required: false
+      MACOS_NOTARY_PASSWORD:
+        required: false
+
+jobs:
+  notarize:
+    if: >-
+      github.repository_owner == 'tlolabs' && github.ref == 'refs/heads/main' &&
+      github.actor == 'tlolabs' && github.triggering_actor == 'tlolabs'
+    runs-on: macos-15
+    environment: macos-notarization
+    permissions:
+      contents: write
+    timeout-minutes: 60
+    steps:
+      - name: Check out the pinned release tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tlolabs/ativ
+          ref: 07275ea56ed81c1e992c7b4746bf3c036857d4d7
+          path: release-tools
+          persist-credentials: false
+          sparse-checkout: script/macos_release_ci
+      - name: Read the calling repository's package policy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: release-source
+          persist-credentials: false
+          sparse-checkout: .github/mac-release.json
+          sparse-checkout-cone-mode: false
+      - name: Verify the signed package in the unpublished intake draft
+        id: intake
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_ID: ${{ inputs.draft_id }}
+          RECEIPT_SHA256: ${{ inputs.receipt_sha256 }}
+        run: >-
+          python3 release-tools/script/macos_release_ci/draft_notarize.py "$RUNNER_TEMP/mac-release"
+          release-source/.github/mac-release.json prepare "$DRAFT_ID" "$RECEIPT_SHA256"
+      - name: Submit the signed package to Apple
+        env:
+          NOTARY_APPLE_ID: ${{ secrets.MACOS_NOTARY_APPLE_ID }}
+          NOTARY_PASSWORD: ${{ secrets.MACOS_NOTARY_PASSWORD }}
+          CANDIDATE_NAME: ${{ steps.intake.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          : "${NOTARY_APPLE_ID:?Set MACOS_NOTARY_APPLE_ID in the macos-notarization environment}"
+          : "${NOTARY_PASSWORD:?Set MACOS_NOTARY_PASSWORD in the macos-notarization environment}"
+          work="$RUNNER_TEMP/mac-release"
+          team_id=$(PYTHONPATH=release-tools/script/macos_release_ci python3 -c 'from contract import TEAM_ID; print(TEAM_ID)')
+          xcrun notarytool submit "$work/$CANDIDATE_NAME" \
+            --apple-id "$NOTARY_APPLE_ID" --password "$NOTARY_PASSWORD" --team-id "$team_id" \
+            --wait --timeout 35m --output-format json > "$work/apple-result.json"
+      - name: Staple, verify with Gatekeeper, and publish the tagged download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 release-tools/script/macos_release_ci/draft_notarize.py "$RUNNER_TEMP/mac-release"
+          release-source/.github/mac-release.json finish
