@@ -101,3 +101,12 @@ extracted bundle. No profile is enrolled automatically.
 `./script/package_macos.sh arm64 --development` explicitly produces an ad-hoc,
 unnotarized `-development-unnotarized.zip`, unsuitable for distribution or an
 authenticated update feed. Ordinary `build_and_run.sh` debug/test use is unchanged.
+
+### GitHub notarization of a locally signed release
+
+The existing [manual Mac release workflow](../script/macos_release_ci/README.md)
+accepts a tested, Developer ID–signed ZIP from an exact release checkout. Run
+`./script/package_macos.sh arm64 --notarization-candidate` (or `x86_64` on that
+native host) with `APPLE_SIGN_IDENTITY` set. Treat the intermediate ZIP as private
+intake. Use standard local notarization when qualifying the final extracted ZIP
+before publishing it yourself.

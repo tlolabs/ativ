@@ -16,7 +16,7 @@ checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 
 [[package]]
 name = "ativ-core"
-version = "0.2.13"
+version = "0.2.14"
 dependencies = [
  "avid-core",
  "toml",
@@ -24,7 +24,7 @@ dependencies = [
 
 [[package]]
 name = "ativ-engine"
-version = "0.2.13"
+version = "0.2.14"
 dependencies = [
  "ativ-core",
  "fs2",
@@ -36,7 +36,7 @@ dependencies = [
 
 [[package]]
 name = "ativ-update"
-version = "0.2.13"
+version = "0.2.14"
 dependencies = [
  "tlo-updater",
 ]

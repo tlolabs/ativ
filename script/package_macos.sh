@@ -11,19 +11,24 @@ VERSION="$(sed -n 's/^version = "\([^"]*\)"/\1/p' "${ROOT_DIR}/Cargo.toml" | hea
 VERSION="${ATIV_VERSION:-$VERSION}"
 MODE="${2:---notarize}"
 case "$MODE" in
-  --notarize)
+  --notarize|--notarization-candidate)
     : "${APPLE_SIGN_IDENTITY:?Set APPLE_SIGN_IDENTITY to a Developer ID Application identity (or use --development explicitly)}"
-    : "${APPLE_NOTARY_PROFILE:?Set APPLE_NOTARY_PROFILE to an existing notarytool Keychain profile}"
+    if [[ "$MODE" == --notarize ]]; then
+      : "${APPLE_NOTARY_PROFILE:?Set APPLE_NOTARY_PROFILE to an existing notarytool Keychain profile}"
+    fi
     SIGN_IDENTITY="$APPLE_SIGN_IDENTITY"
     [[ "$SIGN_IDENTITY" != "-" ]] || { echo "Developer ID signing is required for distributable packages." >&2; exit 2; }
     if ! security find-identity -v -p codesigning | grep 'Developer ID Application:' | grep -F -- "$SIGN_IDENTITY" >/dev/null; then
       echo "A valid Developer ID Application identity is required." >&2; exit 2
     fi
-    # Validate the saved profile without uploading an app or changing credentials.
-    xcrun notarytool history --keychain-profile "$APPLE_NOTARY_PROFILE" --output-format json >/dev/null
+    if [[ "$MODE" == --notarize ]]; then
+      xcrun notarytool history --keychain-profile "$APPLE_NOTARY_PROFILE" --output-format json >/dev/null
+    else
+      [[ "${ATIV_CHANNEL:-stable}" == stable ]] || { echo "The notarization candidate requires the stable channel." >&2; exit 2; }
+    fi
     ;;
   --development) SIGN_IDENTITY=- ;;
-  *) echo "usage: $0 [arm64|x86_64] [--notarize|--development]" >&2; exit 2 ;;
+  *) echo "usage: $0 [arm64|x86_64] [--notarize|--notarization-candidate|--development]" >&2; exit 2 ;;
 esac
 [[ "$#" -le 2 ]] || { echo "Too many arguments." >&2; exit 2; }
 case "${ARCH}" in
@@ -88,30 +93,35 @@ codesign "${SIGN_ARGS[@]}" "${APP}"
 codesign --verify --deep --strict "${APP}"
 python3 "$ROOT_DIR/script/validate_package.py" "$APP" "macos-$LABEL"
 
-LABEL="$ARCH"; [[ "$ARCH" != x86_64 ]] || LABEL=intel
-SUFFIX=""; [[ "$MODE" != --development ]] || SUFFIX="-development-unnotarized"
+case "$MODE" in
+  --notarization-candidate) SUFFIX=-notarization-candidate ;;
+  --development) SUFFIX=-development-unnotarized ;;
+  --notarize) SUFFIX= ;;
+esac
 ZIP="${PACKAGES}/ATIV-${VERSION}-macos-${LABEL}${SUFFIX}.zip"
-rm -f "${ZIP}"
+WORK="$(mktemp -d "${PACKAGES}/.macos-package.XXXXXXXX")"
+trap 'rm -rf "$WORK"' EXIT
+FINAL_ZIP="$WORK/final.zip"
 # Submit a ZIP of the signed app, then staple the accepted app and package it.
 if [[ "$MODE" == --notarize ]]; then
   [[ "${SIGN_IDENTITY}" != "-" ]] || { echo "Notarization requires a Developer ID signing identity." >&2; exit 2; }
-  ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
+  ditto -c -k --sequesterRsrc --keepParent "$APP" "$WORK/submission.zip"
   NOTARY_RESULT="${ROOT_DIR}/build/notary-${ARCH}-${VERSION}.json"
-  xcrun notarytool submit "$ZIP" --keychain-profile "$APPLE_NOTARY_PROFILE" --wait --output-format json > "$NOTARY_RESULT"
+  xcrun notarytool submit "$WORK/submission.zip" --keychain-profile "$APPLE_NOTARY_PROFILE" --wait --output-format json > "$NOTARY_RESULT"
   python3 -c 'import json,sys; report=json.load(open(sys.argv[1])); sys.exit(0 if report.get("status")=="Accepted" else "Notarization was not accepted")' "$NOTARY_RESULT"
   xcrun stapler staple "$APP"
   xcrun stapler validate "$APP"
   spctl --assess --type execute --verbose=2 "$APP"
 fi
-ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
-VERIFY="$(mktemp -d)"
-trap 'rm -rf "$VERIFY"' EXIT
-ditto -x -k "$ZIP" "$VERIFY"
+ditto -c -k --sequesterRsrc --keepParent "$APP" "$FINAL_ZIP"
+VERIFY="$WORK/verify"
+ditto -x -k "$FINAL_ZIP" "$VERIFY"
 codesign --verify --deep --strict "$VERIFY/ATIV.app"
 python3 "$ROOT_DIR/script/validate_package.py" "$VERIFY/ATIV.app" "macos-$LABEL"
 if [[ "$MODE" == --notarize ]]; then
   xcrun stapler validate "$VERIFY/ATIV.app"
   spctl --assess --type execute --verbose=2 "$VERIFY/ATIV.app"
 fi
+mv -f "$FINAL_ZIP" "$ZIP"
 shasum -a 256 "$ZIP"
 printf '%s\n' "$ZIP"

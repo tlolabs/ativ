@@ -5,14 +5,20 @@ from pathlib import Path
 from ffmpeg_runtime import validate as validate_runtime
 
 def machine(path,target):
-    data=path.read_bytes()[:4096]
     expected_arm='arm64' in target
-    if target.startswith('windows'):
-        assert data[:2]==b'MZ',f'{path}: not PE'
-        offset=struct.unpack_from('<I',data,60)[0]
-        assert data[offset:offset+4]==b'PE\0\0'
-        assert struct.unpack_from('<H',data,offset+4)[0]==(0xaa64 if expected_arm else 0x8664),f'{path}: wrong PE machine'
-    elif target.startswith('linux'):
+    with path.open('rb') as stream:
+        if target.startswith('windows'):
+            dos_header = stream.read(64)
+            assert len(dos_header) == 64 and dos_header.startswith(b'MZ'), f'{path}: not PE'
+            offset = struct.unpack_from('<I', dos_header, 60)[0]
+            stream.seek(offset)
+            header = stream.read(6)
+            assert len(header) == 6 and header.startswith(b'PE\0\0'), f'{path}: invalid PE header'
+            expected_machine = 0xaa64 if expected_arm else 0x8664
+            assert struct.unpack_from('<H', header, 4)[0] == expected_machine, f'{path}: wrong PE machine'
+            return
+        data = stream.read(20)
+    if target.startswith('linux'):
         assert data[:4]==b'\x7fELF' and data[4]==2,f'{path}: not ELF64'
         assert struct.unpack_from('<H',data,18)[0]==(183 if expected_arm else 62),f'{path}: wrong ELF machine'
     else:

@@ -2,6 +2,13 @@
 
 Notable changes to ATIV are recorded here using a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) style and [Semantic Versioning](https://semver.org/).
 
+## [0.2.14] — 2026-12-08
+
+- Document the Codex, Gemini, and Copilot release audit loop.
+- Keep signed macOS submission ZIPs separate from distributable ZIPs until notarization and extracted-app checks pass.
+- Validate the signing state and runtime of the extracted Windows portable ZIP before publishing it as unsigned.
+- Read only the executable header during package architecture checks.
+
 ## [0.2.13] — 2026-11-27
 
 ### Fixed

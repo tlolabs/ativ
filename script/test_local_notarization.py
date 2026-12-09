@@ -68,15 +68,39 @@ class NotarizationDefaults(unittest.TestCase):
     def test_final_archive_is_validated_after_extraction(self):
         text = (ROOT / 'script/sign_macos_release.sh').read_text()
         self.assertIn("report.get('status') != 'Accepted'", text)
-        self.assertIn('ditto -x -k "$ZIP" "$VERIFY"', text)
+        self.assertIn('ditto -x -k "$FINAL_ZIP" "$VERIFY"', text)
         self.assertIn('xcrun stapler validate "$VERIFY/', text)
         self.assertIn('spctl --assess --type execute --verbose=2 "$VERIFY/', text)
         self.assertNotIn('Signed only:', text)
+
+    def test_release_zip_is_exposed_after_extracted_gatekeeper_check(self):
+        for script, publish in [(BUILD_SCRIPT, 'mv -f'), ('sign_macos_release.sh', 'ln')]:
+            with self.subTest(script=script):
+                text = (ROOT / 'script' / script).read_text()
+                self.assertIn('notarytool submit "$WORK/submission.zip"', text)
+                gatekeeper = text.index('spctl --assess --type execute --verbose=2 "$VERIFY/ATIV.app"')
+                final_zip = text.index(f'{publish} "$FINAL_ZIP" "$ZIP"')
+                self.assertLess(gatekeeper, final_zip)
 
     def test_explicit_development_archive_is_labeled(self):
         text = (ROOT / 'script' / BUILD_SCRIPT).read_text()
         self.assertIn(DEVELOPMENT_OPTION, text)
         self.assertIn('development-unnotarized', text)
+
+    def test_notarization_candidate_requires_developer_id(self):
+        error = self.run_without_credentials(BUILD_SCRIPT, (*BUILD_ARGS, '--notarization-candidate'))
+        self.assertIn(SIGN_VARIABLE, error)
+
+    def test_notarization_candidate_rejects_development_channel_before_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            security = Path(directory) / 'security'
+            security.write_text("#!/bin/sh\nprintf '%s\\n' 'Developer ID Application: Test'\n")
+            security.chmod(0o755)
+            error = self.run_without_credentials(
+                BUILD_SCRIPT, (*BUILD_ARGS, '--notarization-candidate'),
+                {'PATH': f'{directory}:{os.environ["PATH"]}', SIGN_VARIABLE: 'Developer ID Application: Test',
+                 'ATIV_CHANNEL': 'development'})
+            self.assertIn('notarization candidate requires the stable channel', error)
 
 
 if __name__ == '__main__':

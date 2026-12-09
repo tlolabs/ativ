@@ -201,11 +201,11 @@ class PublisherRaces(unittest.TestCase):
             self.assertIn("needs.select.outputs.has_"+system+" == 'true'",block)
             self.assertIn('has_'+system+': ${{ steps.partition.outputs.has_'+system+' }}',workflow)
         self.assertIn('--require-publication --claim',workflow)
-        self.assertIn("- cron: '17 16 * * 0'",workflow)
+        self.assertIn("- cron: '17 16 * * 1'",workflow)
         self.assertNotIn('workflow_dispatch:',workflow)
         self.assertNotIn('id-token:',workflow)
         self.assertIn("python script/validate_package.py",workflow)
-        self.assertIn("Missing first-party executable:",workflow)
+        self.assertIn("$signature.Status -ne 'NotSigned'",workflow)
         self.assertIn('Smoke-test the extracted Windows application',workflow)
 
 if __name__=='__main__':unittest.main()

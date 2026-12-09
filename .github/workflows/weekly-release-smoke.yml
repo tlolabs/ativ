@@ -274,19 +274,6 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./script/package_windows.ps1 -Architecture $env:BUILD_ARCH
-      - name: Verify Windows package identity and runtime
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $root = "build/windows-$env:BUILD_ARCH/publish"
-          foreach ($name in @('ATIV.exe', 'ativ-engine.exe', 'ativ-update.exe', 'ativ-portable-update.exe')) {
-            if (!(Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)) { throw "Missing first-party executable: $name" }
-          }
-          # Package/runtime integrity and authenticated runtime acquisition remain mandatory.
-          python script/validate_package.py $root "windows-$($env:BUILD_ARCH.ToLowerInvariant())"
-          if ($LASTEXITCODE -ne 0) { throw 'Final unsigned package validation failed' }
-          'Windows direct download is unsigned. Authenticated update feeds are not modified.' >> $env:GITHUB_STEP_SUMMARY
       - name: Smoke-test the extracted Windows application
         if: runner.os == 'Windows'
         shell: pwsh
@@ -296,6 +283,15 @@ jobs:
           if ($packages.Count -ne 1) { throw 'Expected exactly one native portable ZIP' }
           $installed = Join-Path $env:RUNNER_TEMP 'ativ-weekly-portable'
           Expand-Archive -LiteralPath $packages[0].FullName -DestinationPath $installed
+          foreach ($name in @('ATIV.exe', 'ativ-engine.exe', 'ativ-update.exe', 'ativ-portable-update.exe')) {
+            $binary = Join-Path $installed $name
+            if (!(Test-Path -LiteralPath $binary -PathType Leaf)) { throw "Missing first-party executable: $name" }
+            $signature = Get-AuthenticodeSignature -LiteralPath $binary
+            if ($signature.Status -ne 'NotSigned') { throw "Expected explicitly unsigned first-party binary: $name" }
+          }
+          python script/validate_package.py $installed "windows-$($env:BUILD_ARCH.ToLowerInvariant())"
+          if ($LASTEXITCODE -ne 0) { throw 'Final unsigned package validation failed' }
+          'Windows direct download is unsigned. Authenticated update feeds are not modified.' >> $env:GITHUB_STEP_SUMMARY
           $previousPath = $env:PATH
           try {
               $env:PATH = ''

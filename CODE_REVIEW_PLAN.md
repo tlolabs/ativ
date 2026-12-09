@@ -1,4 +1,4 @@
-> Historical review of the former WinUI and GTK frontends. See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the active architecture.
+> Historical review of the former WinUI and GTK frontends. See [the release audit loop](docs/release-audit.md) for current audit procedures and [architecture](docs/ARCHITECTURE.md) for the active platforms.
 
 # ATIV Codebase Review, Repair and Optimization Plan & Final Report
 

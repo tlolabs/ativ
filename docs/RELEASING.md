@@ -2,7 +2,9 @@
 
 To publish a stable source release, create and push an annotated `vMAJOR.MINOR.PATCH` tag matching `Cargo.toml` and the exact tested commit. A source release identifies code; it does not qualify native packages. Direct commits and pushes to `main` are allowed without mandatory review or status checks. Do not move published tags or replace published assets.
 
-Automatic CI runs once weekly on Monday at 16:17 UTC (08:17 PST / 09:17 PDT). It attempts only a new stable source-release tag, once, and runs native Linux/Windows x86_64/arm64 compilation and basic smoke tests. There are no automatic push, PR or tag builds, macOS CI, release publication jobs or retries. Scheduled smoke artifacts are not verified releases. Legacy workflows remain inactive under `.github/workflow-archive/2026-11-08/`; do not enable or dispatch them without a new explicit owner instruction. [AGENTS.md](../AGENTS.md) is authoritative.
+Automatic CI runs once weekly on Monday at 16:17 UTC (08:17 PST / 09:17 PDT). It attempts each eligible stable release and native Linux or Windows target once. When the release already has an exact-version notarized Mac download and meets the other eligibility requirements, CI builds, checks, and publishes qualified Windows and Linux direct downloads independently. Legacy workflows remain archived. [Repository policy](../AGENTS.md)
+
+For releases that request both independent code audits, follow the [release audit loop](release-audit.md).
 
 Build and qualify native artifacts deliberately on their respective hosts. Each artifact must pass its native build, package integrity, target identity, runtime dependency, launch and functional checks before publication. Successful targets may publish independently; leave failed or unverified targets absent and record their limitations. Preserve applicable source-job, artifact-digest, provenance, package-byte and public-download verification in retained publication tools. Record the exact source revision and package checksum with each target's evidence. Existing verification from another revision or another target does not qualify new bytes.
 

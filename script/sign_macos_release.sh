@@ -41,9 +41,12 @@ python3 "$ROOT/script/ffmpeg_runtime.py" finish "$TARGET" --binary "$APP/Content
 sign "$APP"
 codesign --verify --deep --strict --verbose=2 "$APP"
 "$APP/Contents/MacOS/ativ-engine" check
-ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
+WORK="$(mktemp -d "$ROOT/packages/.macos-package.XXXXXXXX")"
+trap 'rm -rf "$WORK"' EXIT
+FINAL_ZIP="$WORK/final.zip"
+ditto -c -k --sequesterRsrc --keepParent "$APP" "$WORK/submission.zip"
 REPORT="$ZIP.notary.json"
-xcrun notarytool submit "$ZIP" --keychain-profile "$ATIV_NOTARY_PROFILE" --wait --output-format json > "$REPORT"
+xcrun notarytool submit "$WORK/submission.zip" --keychain-profile "$ATIV_NOTARY_PROFILE" --wait --output-format json > "$REPORT"
 python3 - "$REPORT" <<'PY_STATUS'
 import json, sys
 report = json.load(open(sys.argv[1]))
@@ -55,14 +58,14 @@ xcrun stapler staple "$APP"
 xcrun stapler validate "$APP"
 spctl --assess --type execute --verbose=2 "$APP"
 # A ZIP cannot be stapled. Recreate it with the ticket stapled to the app.
-ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
-VERIFY="$(mktemp -d)"
-trap 'rm -rf "$VERIFY"' EXIT
-ditto -x -k "$ZIP" "$VERIFY"
+ditto -c -k --sequesterRsrc --keepParent "$APP" "$FINAL_ZIP"
+VERIFY="$WORK/verify"
+ditto -x -k "$FINAL_ZIP" "$VERIFY"
 codesign --verify --deep --strict "$VERIFY/ATIV.app"
 xcrun stapler validate "$VERIFY/ATIV.app"
 spctl --assess --type execute --verbose=2 "$VERIFY/ATIV.app"
 python3 "$ROOT/script/ffmpeg_runtime.py" validate "$TARGET" --binary "$VERIFY/ATIV.app/Contents/MacOS" --metadata "$VERIFY/ATIV.app/Contents/Resources/FFmpeg"
 python3 "$ROOT/script/transcription_runtime.py" validate "$VERIFY/ATIV.app" "macos-$ARCH"
+ln "$FINAL_ZIP" "$ZIP"
 (cd "$(dirname "$ZIP")" && shasum -a 256 "$(basename "$ZIP")") > "$ZIP.sha256"
 printf '%s\n' "$ZIP"

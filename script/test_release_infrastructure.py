@@ -63,6 +63,28 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):configure(stage,'linux-arm64-deb')
 
 class PublishTests(unittest.TestCase):
+    def test_staged_windows_architecture_reads_pe_header_at_declared_offset(self):
+        from validate_package import machine
+
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / 'ATIV.exe'
+            offset = 8192
+            dos_header = bytearray(64)
+            dos_header[:2] = b'MZ'
+            dos_header[60:64] = offset.to_bytes(4, 'little')
+            with binary.open('wb') as stream:
+                stream.write(dos_header)
+                stream.seek(offset)
+                stream.write(b'PE\0\0' + (0xaa64).to_bytes(2, 'little'))
+
+            machine(binary, 'windows-arm64')
+            with self.assertRaisesRegex(AssertionError, 'wrong PE machine'):
+                machine(binary, 'windows-x64')
+            with binary.open('r+b') as stream:
+                stream.truncate(offset + 4)
+            with self.assertRaisesRegex(AssertionError, 'invalid PE header'):
+                machine(binary, 'windows-arm64')
+
     def test_annotated_stable_tag_needs_no_cryptographic_signature(self):
         script=Path(__file__).with_name('verify_release_tag.sh').resolve()
         with tempfile.TemporaryDirectory() as directory:
