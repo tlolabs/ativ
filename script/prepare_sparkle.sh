@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION=2.10.1
-SHA256=1a856d2a9edb8e628de88121d7be04cf0e2167f8641650b78fca00b14244cf27
+VERSION=2.11.0
+SHA256=34940e60a4f8a0b1c3bcbb8a6ecc15a0708b55d0b667e9a3bfc732df354bb89e
 CACHE="$ROOT_DIR/build/sparkle/$VERSION"
 mkdir -p "$CACHE"
 if [[ ! -f "$CACHE/Sparkle.tar.xz" ]]; then

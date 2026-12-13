@@ -45,15 +45,8 @@ The JSON inventory lists every individual file in each group. “Bundled” belo
 3. **Combined Windows application:** WinUI and some support components are linked or loaded by `ATIV.dll`. They have not been established as GPLv3 System Libraries, even though Windows OS and VC++ runtime components can qualify. GNU's guidance points to a narrow GPLv3 §7 additional permission for the ATIV-owned Windows UI files if a non-System-Library proprietary link is unavoidable. Only ATIV copyright holders can grant it; it must not purport to relicense Microsoft's files or AVID Core. A Windows-specific additional permission is smaller than changing the license of all ATIV code. Verify the Windows SDK projection's exact terms at the same time.
 4. **Remove avoidable binaries first:** Test replacing the broad `Microsoft.WindowsAppSDK` reference with `Microsoft.WindowsAppSDK.WinUI/2.3.6`. Its [declared dependencies](https://www.nuget.org/packages/Microsoft.WindowsAppSDK.WinUI/2.3.6) omit AI, Windows ML, Search and Widgets. This specifically removes the unneeded Windows ML package with Intel MKL notices if the rebuilt output confirms the dependency disappears. Then inventory and test both architectures, inspect any bootstrapper and SDK projection, and decide whether a self-contained ZIP remains a separate convenience distribution while a framework-dependent package is offered separately. Recheck exact archives after each build; this audit does not certify a future artifact.
 
-## Modern Qt 6 Windows distribution and security evaluation
+## Current Qt 6 packages
 
-Modern ATIV versions (v0.2.6+) replace WinUI and Avalonia with a shared Qt 6 Widgets frontend (`platform/qt`) on Windows and Linux:
+The [weekly workflow](../.github/workflows/weekly-release-smoke.yml) selects Qt 6.12.1 for native Windows [x64](https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121_msvc2022_64/) and [ARM64](https://download.qt.io/online/qtsdkrepository/windows_arm64/desktop/qt6_6121/qt6_6121/) builds. Both use MSVC 2022. Linux builds use Ubuntu 24.04’s `qt6-base-dev`. Production macOS builds use SwiftUI and AppKit.
 
-1. **Targeted Qt Version and Upgrades**:
-   - Windows CI packages build with Qt 6.8.2 (`win64_msvc2022_64` and `win64_msvc2022_arm64`), upgraded from initial 6.8.0 release.
-   - Linux releases link against the distro-maintained `qt6-base-dev` on Ubuntu 24.04 LTS (with ongoing security patches backported by the distribution).
-   - Production macOS targets use native SwiftUI/AppKit and do not bundle Qt; the internal Mac Qt build is for developer parity testing only.
-
-2. **Security Advisories Assessment (CVE-2025-4211 and CVE-2025-5992)**:
-   - **CVE-2025-4211**: Pertains to memory corruption vulnerabilities in Qt font rendering / HarfBuzz / SVG parsing under malformed inputs. ATIV renders static application fonts and does not download or process untrusted remote web fonts or SVG styling. Upgrading the Windows build target to Qt 6.8.2 mitigates this vulnerability directly.
-   - **CVE-2025-5992**: Involves crashes or denial of service in certain Qt image or network plugin handlers when parsing hostile inputs. ATIV processes local user-selected images (JPEG, PNG). Upgrading to Qt 6.8.2 addresses known issues in the 6.8 LTS series while maintaining binary interface stability and windeployqt packaging behavior.
+[Qt’s security advisories](https://www.qt.io/security-advisories) identify CVE-2025-4211 as a Windows file path resolution issue and CVE-2025-5992 as a color profile processing issue. Qt 6.8.2 fixed the former but remained affected by the latter until 6.8.4. Qt 6.12.1 includes both fixes. Each Windows package still needs native validation of its deployed Qt libraries and plugins.

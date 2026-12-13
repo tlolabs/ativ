@@ -209,7 +209,12 @@ pub fn download(mut source: impl Read, mut output: impl Write, asset: &Asset) ->
         hash.update(&buffer[..n]);
         output.write_all(&buffer[..n])?;
     }
-    if total != asset.size || format!("{:x}", hash.finalize()) != asset.sha256 {
+    let mut checksum = String::with_capacity(64);
+    for byte in hash.finalize() {
+        use std::fmt::Write as _;
+        write!(checksum, "{byte:02x}").expect("writing to a String cannot fail");
+    }
+    if total != asset.size || checksum != asset.sha256 {
         return Err("Download checksum/size mismatch".into());
     }
     Ok(())

@@ -20,7 +20,7 @@ In accordance with LGPLv3 Section 4(d), users have the right to modify the Qt li
 
 - **Windows Portable Distribution**:
   Qt 6 runtime libraries (`Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll`, and plugin subdirectories `platforms/qwindows.dll`, `imageformats/`) are dynamically linked and staged in the application directory alongside `ativ-qt-ui.exe`. To use a modified version of Qt:
-  1. Build or acquire compatible replacement Qt 6.8+ DLLs with matching ABI.
+  1. Build or acquire compatible replacement Qt 6 DLLs with matching ABI.
   2. Replace the corresponding `.dll` files in the ATIV application directory.
   3. Launch `ativ-qt-ui.exe`.
 
@@ -32,7 +32,7 @@ In accordance with LGPLv3 Section 4(d), users have the right to modify the Qt li
 
 ### Corresponding Source and Written Offer
 
-- **Source Code Availability**: Source code for Qt 6.8.2 is available from the official Qt repository at https://code.qt.io/cgit/qt/qtbase.git (branch `6.8.2`) and upstream source archives at https://download.qt.io/official_releases/qt/6.8/6.8.2/submodules/qtbase-everywhere-src-6.8.2.tar.xz.
+- Windows builds use [Qt 6.12.1](https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/). For Linux packages, obtain the matching Qt 6 source and patches from the build distribution’s source repositories.
 - **Written Offer**: For any recipient of binary distributions of ATIV, Thomas Lothian hereby provides a written offer, valid for at least three years from the date of distribution, to provide a complete machine-readable copy of the Corresponding Source code for the dynamically linked Qt libraries on a durable physical medium at no charge other than the actual cost of physically performing source distribution, or free of charge via download from https://github.com/tlolabs/ativ or https://download.qt.io.
 
 Published v0.2.4 Windows ZIPs used WinUI and Microsoft Windows App SDK; earlier versions used Avalonia .NET. Those components are removed from the active source tree. Linux GTK/libadwaita and Avalonia dependencies are likewise retired.
@@ -93,7 +93,7 @@ See [transcription integration](docs/transcription-integration.md).
 
 ## Native updates and packaging
 
-Sparkle 2.10.1 is redistributed in macOS bundles under its upstream permissive license; its framework distribution includes license notices. Source: https://github.com/sparkle-project/Sparkle. The ATIV updater uses ring (ISC/MIT/OpenSSL-derived notices), rustls (Apache-2.0/ISC/MIT), reqwest (MIT/Apache-2.0), serde, serde_json, base64, sha2, semver and tempfile under their upstream licenses. Cargo.lock records exact resolved versions.
+Sparkle 2.11.0 is redistributed in macOS bundles under its upstream permissive license; its framework distribution includes license notices. Source: https://github.com/sparkle-project/Sparkle. The ATIV updater uses ring (ISC/MIT/OpenSSL-derived notices), rustls (Apache-2.0/ISC/MIT), AWS-LC (see bundled aws-lc-rs and aws-lc-sys licenses), reqwest (MIT/Apache-2.0), serde, serde_json, base64, sha2, semver and tempfile under their upstream licenses. Cargo.lock records exact resolved versions.
 
 `webpki-roots` 1.0.12, used by the TLS update stack, contains CA trust-anchor data derived from the Common CA Database under CDLA-Permissive-2.0. Its original data license must remain available with redistributed source and notices.
 

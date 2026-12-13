@@ -33,6 +33,8 @@ def configure(stage,target):
     if target.startswith('macos-'):
         path=stage.parent/'Info.plist';info=plistlib.loads(path.read_bytes())
         info.update(CFBundleShortVersionString=version.split('-dev.')[0],ATIVDistributionVersion=version,CFBundleVersion=version.split('-dev.')[1] if '-dev.' in version else version,LSMinimumSystemVersion='13.0',SUEnableAutomaticChecks=True,SUScheduledCheckInterval=86400,SUAutomaticallyUpdate=False,SUVerifyUpdateBeforeExtraction=True,SUEnableSystemProfiling=False,SUSendProfileInfo=False,SUPublicEDKey=key)
+        # ATIV distributes app ZIPs. Sparkle 2.11 can reject installer packages.
+        info['SUAllowsPackageUpdates'] = False
         suffix='latest/download' if channel=='stable' else 'download/development'
         info['SUFeedURL']=f'https://github.com/tlolabs/ativ/releases/{suffix}/appcast-{target}.xml'
         if channel=='development': info.update(CFBundleIdentifier='com.tlolabs.ativ.development',CFBundleDisplayName='ATIV Development',CFBundleName='ATIV Development')

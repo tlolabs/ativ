@@ -7,6 +7,18 @@ use std::{
 };
 use tlo_updater::*;
 const DATA: &[u8] = b"authenticated test image";
+
+fn digest_hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|byte| format!("{byte:02x}")).collect()
+}
+
+#[test]
+fn production_transport_rejects_http_before_connecting() {
+    let client = client::http_client().unwrap();
+    let error = client.get("http://127.0.0.1/").send().unwrap_err();
+    assert!(error.is_builder(), "{error:?}");
+}
+
 fn fixture() -> (Config, Manifest) {
     let key = Ed25519KeyPair::from_seed_unchecked(&[7; 32]).unwrap();
     let config = Config {
@@ -21,7 +33,7 @@ fn fixture() -> (Config, Manifest) {
         url: "https://github.com/example/fixture/releases/download/v1.10.0/Test.AppImage".into(),
         filename: "Test.AppImage".into(),
         size: DATA.len() as u64,
-        sha256: format!("{:x}", Sha256::digest(DATA)),
+        sha256: digest_hex(&Sha256::digest(DATA)),
         platform: "linux".into(),
         architecture: "x86_64".into(),
         minimum_os: "4.18.0".into(),
@@ -432,7 +444,7 @@ fn download_handles_short_io_and_leading_zero_checksum() {
         b"286".to_vec(),
     ] {
         asset.size = bytes.len() as u64;
-        asset.sha256 = format!("{:x}", Sha256::digest(&bytes));
+        asset.sha256 = digest_hex(&Sha256::digest(&bytes));
         if bytes == b"286" {
             assert_eq!(
                 asset.sha256,
@@ -462,11 +474,11 @@ fn benchmark_download_buffers() {
             hash.update(&buffer[..n]);
             output.write_all(&buffer[..n]).unwrap();
         }
-        (total, format!("{:x}", hash.finalize()))
+        (total, digest_hex(&hash.finalize()))
     }
     let path = std::env::var("ATIV_BENCH_FFMPEG").expect("Set ATIV_BENCH_FFMPEG");
     let data = std::fs::read(&path).unwrap();
-    let expected = (data.len() as u64, format!("{:x}", Sha256::digest(&data)));
+    let expected = (data.len() as u64, digest_hex(&Sha256::digest(&data)));
     for sample in 0..11 {
         for offset in 0..2 {
             let mode = (sample + offset) % 2;

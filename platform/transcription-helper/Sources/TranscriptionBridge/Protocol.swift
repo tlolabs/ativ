@@ -31,6 +31,7 @@ public struct HelperRequest: Codable, Sendable {
 
     public func requiredTranscript() throws -> Transcript {
         guard let transcript else { throw BridgeError.invalid("A canonical transcript is required.") }
+        try transcript.validate()
         return transcript
     }
 
@@ -56,20 +57,13 @@ public struct HelperRequest: Codable, Sendable {
         guard segmentIndex == nil, text == nil else {
             throw BridgeError.invalid("Choose either a batch of edits or one segment edit.")
         }
-        var indices = Set<Int>()
-        for edit in edits {
-            guard original.segments.indices.contains(edit.segmentIndex), indices.insert(edit.segmentIndex).inserted else {
-                throw BridgeError.invalid("Batch edit indices must be unique and in range.")
-            }
-        }
-        guard !edits.isEmpty else { return original }
-        var updated = original.segments
-        for edit in edits {
+        let corrections = try edits.map { edit in
             try Task.checkCancellation()
-            updated[edit.segmentIndex] = try updated[edit.segmentIndex].replacingText(with: edit.text)
+            return SegmentCorrection(index: edit.segmentIndex, text: edit.text)
         }
+        let updated = try original.correctingSegments(corrections)
         try Task.checkCancellation()
-        return try Transcript(segments: updated, language: original.language, provenance: original.provenance)
+        return updated
     }
 
     public func captionResult() throws -> HelperEvent {

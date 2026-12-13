@@ -111,7 +111,18 @@ fn platform_versions() -> Result<(String, Option<String>)> {
     }
 }
 pub fn http_client() -> Result<reqwest::blocking::Client> {
+    // Keep the updater's WebPKI roots across the reqwest 0.13
+    // change to platform trust. Do not alter an embedding app's global provider.
+    let tls = rustls::ClientConfig::builder_with_provider(
+        rustls::crypto::aws_lc_rs::default_provider().into(),
+    )
+    .with_safe_default_protocol_versions()?
+    .with_root_certificates(rustls::RootCertStore::from_iter(
+        webpki_roots::TLS_SERVER_ROOTS.iter().cloned(),
+    ))
+    .with_no_client_auth();
     Ok(reqwest::blocking::Client::builder()
+        .tls_backend_preconfigured(tls)
         .https_only(true)
         .connect_timeout(Duration::from_secs(15))
         .timeout(Duration::from_secs(900))

@@ -113,6 +113,30 @@ final class ProtocolTests: XCTestCase {
         XCTAssertThrowsError(try request(["operation": "validate", "transcript": transcript]))
     }
 
+    func testValidateRejectsOutOfOrderWordsAcrossSegments() throws {
+        var transcript = try transcriptObject()
+        transcript["segments"] = [
+            ["text": "First", "words": [["text": "First", "startSeconds": 4, "endSeconds": 5]]],
+            ["text": "Next", "words": [["text": "Next", "startSeconds": 2, "endSeconds": 3]]]
+        ]
+        let input = try request(["operation": "validate", "transcript": transcript])
+        XCTAssertThrowsError(try input.requiredTranscript())
+    }
+
+    func testBatchEditsRetainModelAndSDKIdentities() throws {
+        let catalog = try ModelCatalog.bundled()
+        let model = try catalog.model(id: catalog.defaultModelID)
+        let provenance = TranscriptProvenance(engineID: model.engine.rawValue, modelID: model.id,
+            modelIdentity: try model.provenanceIdentity(), runtimeRevisions: ["sdk": String(repeating: "a", count: 40)])
+        var transcript = try transcriptObject()
+        transcript["provenance"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(provenance))
+        let input = try request(["operation": "edit", "transcript": transcript,
+            "edits": [["segmentIndex": 0, "text": "Corrected"]]])
+        let edited = try input.editingTranscript()
+        XCTAssertEqual(edited.provenance, provenance)
+        XCTAssertNil(edited.alignmentProvenance)
+    }
+
     func testEditRejectsInvalidIndexAndCaptionsRejectInvalidOptions() throws {
         let edit = try request(["operation": "edit", "transcript": transcriptObject(), "segmentIndex": 1, "text": "Oops"])
         XCTAssertThrowsError(try edit.editingTranscript())

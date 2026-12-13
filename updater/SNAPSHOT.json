@@ -3,12 +3,12 @@
   "script/qualify_updates.py": "df2b3b6dfc6846b6cbaa1e68611c3d1270fd2f0f04eee11298fc995dc3357a65",
   "script/test_tlo_update_release.py": "1fabfc8ea90b5d7e734ecacda156859ee379d50db4cfc8b624ec3bb5ee15520e",
   "script/tlo_update_release.py": "39fcd7bd350bae6c189421704271d1014c8aaed5e7134e4715500be8dd4f54ed",
-  "updater/Cargo.toml": "066015b88d8a93d5ac294fdb0bbf43196c9a3696e57785d3410324980c1d282f",
+  "updater/Cargo.toml": "a8b6c78e518a7b957d416efdd18a83ea4c80d557330df2aedda8c4ccdb74293b",
   "updater/LICENSE": "6a929ec804b3953c857d8fdad02fb3e6d45b5546dd7700dccaaccf9753534646",
   "updater/README.md": "35f3f317488fca4d9299478696d03c24f6aa5d3112552616266903d1b34594de",
   "updater/manifest.schema.json": "d38e6b7f4b8d98a921397fe8771fbc5b0aa496b5d3173a24c06ae501e455ada6",
   "updater/src/bin/tlo-qualify.rs": "91bf1fe802ba5fa5541d942c728a463af2ead914618456e48e64b187dd15a162",
-  "updater/src/client.rs": "0e6139adb5b5d4118d36c7dba49cd5e396f1fc15508729c225927de87af38eba",
-  "updater/src/lib.rs": "37bc7ebc7a54b1675a0d8f94835600b76f6010ff170923a47fbf5a82eee870de",
-  "updater/tests/contract.rs": "5e1337d3b6e9181d474cdf0eeb7a4cdadf83bb9edfae546021e086fd06f6458f"
+  "updater/src/client.rs": "8c75d3ec97586dcfb80e7fe98b0d68cea932f3954de44a2121e6108982981be5",
+  "updater/src/lib.rs": "2d7ec448a6aecec18ca85d9e62fbb77046d0f36875708724eb3f06e5bcb94c13",
+  "updater/tests/contract.rs": "1b6241dd924f1fe081088014c4e9aa34b3b9e9506d7a39c1ab3c62de8a1b364f"
 }

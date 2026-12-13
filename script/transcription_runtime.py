@@ -21,13 +21,14 @@ ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / 'vendor/avid-transcription'
 ARCHIVE = 'AVID_CORE_TRANSCRIPTION_SOURCE.tar.gz'
 MANIFEST = 'AVID_CORE_TRANSCRIPTION_SOURCE_MANIFEST.json'
-SOURCE_REVISION = '8e27a86ec106028d93130de35a35c0eeda7a9ce3'
-SOURCE_RELEASE = 'v0.3.3'
-SOURCE_SHA256 = '4234053bad548df25c68949265cb32b4052091856e6da6ad2d0710640f8f67ae'
+SOURCE_REVISION = '385b976ef9a7441ac88512b8d490933dd820ddf6'
+SOURCE_RELEASE = 'v0.4.7'
+SOURCE_SHA256 = '25e36ee7d59d5119c2a3736370de792d70ffcdf74205248939f6a875136bb826'
 SOURCE = ROOT / 'build/transcription-core'
 HELPER_NAME = 'ATIVTranscriptionHelper'
 PACKAGE_MANIFEST = 'transcription-package.json'
 HELPER_BUNDLE = HELPER_NAME + '.app'
+HELPER_LOCK = ROOT / 'platform/transcription-helper/Package.resolved'
 
 
 @contextlib.contextmanager
@@ -128,7 +129,8 @@ def acquire(vendor=VENDOR, destination=SOURCE):
 def build(configuration='release'):
     if platform.system() != 'Darwin' or platform.machine() != 'arm64':
         raise ValueError('Transcription helper builds require native Apple silicon macOS')
-    acquire()
+    source = acquire()
+    verify_sdk_pins(source, HELPER_LOCK)
     scratch = ROOT / ('build/transcription-helper' if configuration == 'debug' else 'build/transcription-helper-release')
     command = ['swift', 'build', '--package-path', str(ROOT / 'platform/transcription-helper'),
                '--scratch-path', str(scratch), '-c', configuration, '--arch', 'arm64',
@@ -144,6 +146,13 @@ def build(configuration='release'):
     subprocess.run(command, cwd=ROOT, env=env, check=True)
     output = subprocess.check_output(command + ['--show-bin-path'], cwd=ROOT, env=env, text=True)
     return Path(output.strip()), scratch
+
+
+def verify_sdk_pins(source, lock):
+    """Keep the helper SDKs identical to Core's packaged provenance records."""
+    engine_lock = source / 'apple/AVIDTranscriptionEngines/Package.resolved'
+    if json.loads(lock.read_bytes())['pins'] != json.loads(engine_lock.read_bytes())['pins']:
+        raise ValueError('Helper SDK pins differ from the transcription source release')
 
 
 def macho_deployment(path):
@@ -247,7 +256,8 @@ def license_files(scratch, destination):
             relative = path.relative_to(checkout)
             if '.git' in relative.parts:
                 continue
-            if path.is_file() and path.name.upper().startswith(('LICENSE', 'COPYING', 'COPYRIGHT', 'NOTICE')):
+            if path.is_file() and (path.name.upper().startswith(('LICENSE', 'COPYING', 'COPYRIGHT', 'NOTICE'))
+                                   or relative.parts[0] == 'ThirdPartyLicenses'):
                 target = destination / checkout.name / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, target)
@@ -255,7 +265,7 @@ def license_files(scratch, destination):
         if not files:
             raise ValueError(f'Missing dependency license text for {checkout.name}')
         records.append({'package': checkout.name, 'files': files})
-    shutil.copy2(ROOT / 'platform/transcription-helper/Package.resolved', destination / 'Package.resolved')
+    shutil.copy2(HELPER_LOCK, destination / 'Package.resolved')
     (destination / 'sdk-licenses.json').write_text(json.dumps(records, indent=2) + '\n')
 
 
@@ -359,6 +369,8 @@ def validate(app, target):
     catalog = [path for bundle in resources.glob('*.bundle') for path in bundle.rglob('models.json')]
     if len(catalog) != 1:
         raise ValueError('Missing or ambiguous bundled transcription catalog')
+    if not catalog[0].with_name('PrivacyInfo.xcprivacy').is_file():
+        raise ValueError('Missing transcription privacy manifest')
     if not (resources / 'licenses/MODEL_NOTICES.md').is_file() or not (resources / 'licenses/THIRD_PARTY_NOTICES.md').is_file():
         raise ValueError('Missing transcription notices')
     # Clean HOME, empty PATH and a relocated package ensure normal discovery cannot

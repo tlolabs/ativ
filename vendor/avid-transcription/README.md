@@ -1,15 +1,13 @@
-# AVID Core 0.3.3 transcription source
+# AVID Core 0.4.7 transcription source
 
-This directory contains an unmodified export of 34 Apple transcription, catalog,
-documentation, policy, and license files from the local AVID Core `v0.3.3` source-release commit,
-commit [`8e27a86ec106028d93130de35a35c0eeda7a9ce3`](https://github.com/tlolabs/avid-core/tree/8e27a86ec106028d93130de35a35c0eeda7a9ce3). It is a pinned
-source dependency, not an application-owned transcription fork. At integration time,
-GitHub still published `v0.3.2`; this local 0.3.3 snapshot is included for reproducible
-builds without requiring an unpublished Git revision to be remotely available. The manifest
-records the upstream repository, release, commit, and every exported file hash.
+This archive contains 41 unmodified files from the published
+[AVID Core v0.4.7 commit](https://github.com/tlolabs/avid-core/tree/385b976ef9a7441ac88512b8d490933dd820ddf6).
+It includes both Swift packages, their tests, the catalog and its tooling,
+documentation, policy and licenses. ATIV pins the Rust media engine and
+authenticated executable runtime separately.
 
-Archive SHA-256:
-`4234053bad548df25c68949265cb32b4052091856e6da6ad2d0710640f8f67ae`.
+The archive SHA-256 is
+`25e36ee7d59d5119c2a3736370de792d70ffcdf74205248939f6a875136bb826`.
 
 The original November 2 handoff archive, manifest, and report are retained under
 [`history/2026-11-02`](history/2026-11-02/AVID_CORE_TRANSCRIPTION_CHANGE_REPORT.md).
@@ -24,6 +22,19 @@ references into that controlled tree. A neighboring AVID Core checkout is never
 required. The helper's own `Package.resolved` pins the engine SDK graph. Existing
 extracted source from a different archive must be preserved or removed before
 acquiring this version; source validation does not overwrite unexpected contents.
+
+If you already have an older extraction, stop local builds and inspect
+`build/transcription-core` first. From the ATIV root, preserve it in a fresh
+backup directory before acquiring the new files.
+
+```sh
+backup="$(mktemp -d build/transcription-backup.XXXXXXXX)" &&
+  mv build/transcription-core "$backup/" &&
+  python3 -B script/transcription_runtime.py acquire
+```
+
+These commands leave installed model weights and the SwiftPM caches untouched.
+For a clean checkout, only the `acquire` command is needed.
 
 `stage` builds only on native Apple silicon, with deployment target macOS 14.0.
 The helper is a separately signed app at

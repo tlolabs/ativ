@@ -140,8 +140,8 @@ struct Command {
             }
             writer.progress("Verifying installed files before local recognition", fraction: nil)
             let transcript = try await store.withInstalledModel(id: id) { installation in
-                try await provider.transcribe(RecognitionRequest(audioURL: audio, modelID: id,
-                    modelDirectory: installation.directory, language: request.language, sourceStartSeconds: offset),
+                try await provider.transcribe(RecognitionRequest(audioURL: audio, installedModel: installation,
+                    language: request.language, sourceStartSeconds: offset),
                     progress: reportInference)
             }
             try Task.checkCancellation()
@@ -161,8 +161,8 @@ struct Command {
             let offset = try request.validatedSourceOffset()
             writer.progress("Verifying installed files before local alignment", fraction: nil)
             let result = try await store.withInstalledModel(id: id) { installation in
-                try await QwenAlignmentProvider().align(AlignmentRequest(audioURL: audio, modelID: id,
-                    modelDirectory: installation.directory, transcript: transcript, language: language,
+                try await QwenAlignmentProvider().align(AlignmentRequest(audioURL: audio, installedModel: installation,
+                    transcript: transcript, language: language,
                     sourceStartSeconds: offset), progress: reportInference)
             }
             try Task.checkCancellation()

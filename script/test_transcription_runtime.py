@@ -37,6 +37,27 @@ class TranscriptionRuntimeTests(unittest.TestCase):
             runtime.acquire(vendor=vendor, destination=destination)
         self.assertFalse(destination.exists())
 
+    def test_frozen_helper_lock_matches_released_sdk_pins(self):
+        source = runtime.acquire(destination=self.root / 'source')
+        runtime.verify_sdk_pins(source, runtime.HELPER_LOCK)
+        lock = json.loads(runtime.HELPER_LOCK.read_bytes())
+        lock['pins'][0]['state']['revision'] = '0' * 40
+        changed = self.root / 'Package.resolved'
+        changed.write_text(json.dumps(lock))
+        with self.assertRaisesRegex(ValueError, 'SDK pins differ'):
+            runtime.verify_sdk_pins(source, changed)
+
+    def test_sdk_notices_include_component_named_license_files(self):
+        source = runtime.acquire(destination=self.root / 'source')
+        notice = self.root / 'checkouts/FluidAudio/ThirdPartyLicenses/fastcluster-LICENSE.md'
+        notice.parent.mkdir(parents=True)
+        notice.write_text('component license')
+        destination = self.root / 'licenses'
+        with mock.patch.object(runtime, 'SOURCE', source):
+            runtime.license_files(self.root, destination)
+        self.assertEqual((destination / notice.relative_to(self.root / 'checkouts')).read_text(),
+                         'component license')
+
     def test_source_release_identity_cannot_disagree_with_archive_pin(self):
         vendor = self.root / 'vendor'
         shutil.copytree(runtime.VENDOR, vendor)
@@ -105,6 +126,7 @@ class TranscriptionRuntimeTests(unittest.TestCase):
         catalog = resources / 'AVIDTranscription.bundle/models.json'
         catalog.parent.mkdir(parents=True)
         catalog.write_text(json.dumps({'models': [{'displayName': 'Original'}] * 5}))
+        catalog.with_name('PrivacyInfo.xcprivacy').write_text('manifest')
         licenses = resources / 'licenses'
         licenses.mkdir()
         for name in ('MODEL_NOTICES.md', 'THIRD_PARTY_NOTICES.md'):
@@ -143,6 +165,12 @@ class TranscriptionRuntimeTests(unittest.TestCase):
         self.assertEqual(before, {path: path.read_bytes() for path in app.rglob('*') if path.is_file()})
         self.assertEqual(json.loads(manifest.read_text())['files'][str(catalog.relative_to(directory))],
                          runtime.sha256(catalog))
+        catalog.with_name('PrivacyInfo.xcprivacy').unlink()
+        runtime.seal(directory)
+        with mock.patch.object(runtime, 'macho_deployment', return_value=(14, 0, 0)), \
+                mock.patch.object(runtime, 'validate_linkage'), \
+                self.assertRaisesRegex(ValueError, 'Missing transcription privacy manifest'):
+            runtime.validate(app, 'macos-arm64')
 
     def test_external_runtime_and_developer_search_paths_are_rejected(self):
         helper = self.root / 'helper'

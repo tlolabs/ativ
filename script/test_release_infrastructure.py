@@ -34,6 +34,28 @@ class ReleaseTests(unittest.TestCase):
     def test_empty_release_fails(self):
         with self.assertRaises(ValueError):build(self.root,'0.3.0','stable','v0.3.0',self.seed,self.public)
 
+    def test_release_key_and_sparkle_policy_survive_packaging(self):
+        from configure_distribution import configure
+        from validate_package import validate_identity
+        contents = self.root / 'ATIV.app/Contents'
+        contents.mkdir(parents=True)
+        plist = contents / 'Info.plist'
+        plist.write_bytes(plistlib.dumps({'CFBundleIdentifier': 'com.tlolabs.ativ'}))
+        key = base64.b64encode(self.public).decode()
+        other = base64.b64encode(bytes(32)).decode()
+        with patch.dict(os.environ, {'ATIV_RELEASE': '1', 'ATIV_UPDATE_PUBLIC_KEY': key}, clear=True):
+            configure(contents / 'MacOS', 'macos-arm64')
+            config = json.loads((contents / 'Resources/update-config.json').read_bytes())
+            info = plistlib.loads(plist.read_bytes())
+            validate_identity(config, 'macos-arm64', info)
+            with self.assertRaisesRegex(ValueError, 'release update key'):
+                validate_identity(dict(config, public_key=other), 'macos-arm64', dict(info, SUPublicEDKey=other))
+            for change in ({'SUPublicEDKey': other}, {'SUAllowsPackageUpdates': True}):
+                with self.assertRaisesRegex(ValueError, 'Sparkle'):
+                    validate_identity(config, 'macos-arm64', {**info, **change})
+            with self.assertRaises(AssertionError):
+                validate_identity(config, 'macos-arm64', dict(info, SUFeedURL='https://example.org/latest/download/appcast-macos-arm64.xml'))
+
     def test_development_package_is_distinct_from_authenticated_stable_release(self):
         from configure_distribution import ROOT, configure
         from validate_package import validate_identity

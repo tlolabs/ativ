@@ -2,6 +2,13 @@
 
 Notable changes to ATIV are recorded here using a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) style and [Semantic Versioning](https://semver.org/).
 
+## [0.2.15] — 2026-12-13
+
+- Update Rust to 1.100.1, refresh the locked Rust and Python dependencies, and update Windows Qt to 6.12.1.
+- Update Sparkle to 2.11.0, disable installer package updates, and check the configured release key and feed in the packaged app.
+- Update Apple transcription to AVID Core 0.4.7 with a matching SDK lock, model provenance, transcript validation and privacy manifest. Keep the verified FFmpeg executable runtime and Rust renderer on their existing pins.
+- Add the Video category and a privacy policy link in Mac Settings. Document [Mac and iOS App Store readiness](docs/app-store-readiness.md).
+
 ## [0.2.14] — 2026-12-08
 
 - Document the Codex, Gemini, and Copilot release audit loop.

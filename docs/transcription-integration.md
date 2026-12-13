@@ -9,27 +9,17 @@ rendering: this implementation does not burn captions into exported video.
 
 The Rust media dependency is AVID Core 0.3.3 at
 `8e27a86ec106028d93130de35a35c0eeda7a9ce3`. Its authenticated FFmpeg platform
-runtime pins are unchanged. The Apple transcription implementation is a separate,
-unmodified source export from that same local `v0.3.3` commit (not yet on GitHub), supplied by the
-pinned archive in
-[`vendor/avid-transcription`](../vendor/avid-transcription/README.md).
-
-- Archive SHA-256: `4234053bad548df25c68949265cb32b4052091856e6da6ad2d0710640f8f67ae`.
-- All 34 exported files are identified by path, byte count and SHA-256 in the
-  source manifest, alongside the upstream repository, local tag and immutable commit.
-- The original November 2 archive, manifest and review report remain under
-  [`history/2026-11-02`](../vendor/avid-transcription/history/2026-11-02/AVID_CORE_TRANSCRIPTION_CHANGE_REPORT.md).
-  Its completed Antigravity round 3 review, task
-  `desktop-transcription-20261102-e8b98234`, applies only to that historical
-  source snapshot; it does not certify the refreshed archive or current ATIV build.
+runtime pins are unchanged. The Apple transcription implementation comes from
+[AVID Core v0.4.7](https://github.com/tlolabs/avid-core/tree/385b976ef9a7441ac88512b8d490933dd820ddf6)
+through the [verified archive](../vendor/avid-transcription/README.md).
+The manifest records SHA-256 digests for all 41 files. The helper and engine
+locks must agree on all 15 SwiftPM dependencies. The five model identities
+remain unchanged.
 
 The [refresh report](../vendor/avid-transcription/AVID_CORE_TRANSCRIPTION_CHANGE_REPORT.md)
-describes this source refresh. Apple code, model catalog, engine SDKs and notices are byte-identical to 0.3.2; only the exported root README changed. Scoped
-verification retains the model lease and runs on a utility queue; the upstream
-CLI uses the explicit local/offline/download provisioning API. Catalog/model
-pins, engine SDK locks, deployment targets and third-party notices remain
-byte-identical to the former handoff. Current application verification is recorded
-separately in the [Core 0.3.3 integration record](core-0.3.3-integration.md).
+covers model provenance, caption editing and validation changes. The [November 2
+handoff review](../vendor/avid-transcription/history/2026-11-02/AVID_CORE_TRANSCRIPTION_CHANGE_REPORT.md)
+applies only to that historical snapshot.
 
 `script/transcription_runtime.py acquire` verifies the archive and every exported
 file against its manifest, then materializes the dependency at
@@ -205,12 +195,12 @@ highlight alone cannot establish video burn-in.
 
 ## Validation record and remaining limits
 
-Current application validation and independent-review evidence are recorded in
-the [Core 0.3.3 integration record](core-0.3.3-integration.md). The pinned
-`apple/VERIFICATION.md` and archived handoff report retain upstream checks and
-their source-specific limits; those results must not be counted as current
-ATIV-specific checks. In particular, the later upstream performance audit did
-not establish a complete engine rebuild or new real-model inference. Run the
+The [Core 0.3.3 integration record](core-0.3.3-integration.md) covers the prior
+Apple snapshot. With Core 0.4.7, the 12 ATIV bridge tests and 48 transcription
+contract tests passed. The local helper opened and edited four earlier transcript
+fixtures. It also transcribed synthetic speech using an isolated copy of an
+installed Parakeet model and exported SRT and WebVTT. These checks cover one
+model and a short recording. For each release, run the
 commands in [building](BUILDING.md) and [testing](TESTING.md), plus the acquired
 Core package/catalog and helper tests, and record actual outcomes against the
 current source and packaged bytes.

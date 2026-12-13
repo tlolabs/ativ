@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import shutil
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -66,9 +67,12 @@ for package in metadata['packages']:
         files=texts,
     ))
 
-# Bundle Qt LGPLv3 and GPLv3 license texts for Windows and Linux targets
+# Linux uses the distribution's Qt. Windows uses the SDK selected for its native build.
 qt_dir = ROOT / 'licenses' / 'qt'
-if qt_dir.is_dir() and (not a.target or any(p in a.target for p in ('windows', 'linux'))):
+target = a.target or sys.platform
+if qt_dir.is_dir() and ('linux' in target or 'windows' in target or target == 'win32'):
+    qmake = shutil.which('qmake6' if 'linux' in target else 'qmake')
+    qt_version = subprocess.check_output([qmake, '-query', 'QT_VERSION'], text=True).strip() if qmake else '6'
     qt_dest = a.destination / 'qt'
     qt_dest.mkdir(exist_ok=True)
     qt_files = []
@@ -79,7 +83,7 @@ if qt_dir.is_dir() and (not a.target or any(p in a.target for p in ('windows', '
             (a.destination.parent / f"QT_{f.name}.txt").write_bytes(f.read_bytes())
     index.append(dict(
         name='Qt 6',
-        version='6.8.2',
+        version=qt_version if qt_version.startswith('6.') else '6',
         license='LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only',
         repository='https://code.qt.io/cgit/qt/qtbase.git',
         files=qt_files,

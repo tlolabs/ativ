@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate staged resources, target machine types, identity and bundled discovery."""
-import argparse,json,os,plistlib,re,struct,subprocess,tomllib
+import argparse,base64,json,os,plistlib,re,struct,subprocess,tomllib
 from pathlib import Path
 from ffmpeg_runtime import validate as validate_runtime
 
@@ -38,14 +38,20 @@ def validate_identity(config,target,info=None):
     assert config['version']==version, 'Packaged updater version differs from build identity'
     app_id='com.tlolabs.ativ' + ('.development' if channel=='development' else '')
     assert config['application_id']==app_id and config['repository']=='tlolabs/ativ'
+    if os.environ.get('ATIV_RELEASE') == '1':
+        key = os.environ.get('ATIV_UPDATE_PUBLIC_KEY', '')
+        if channel != 'stable' or len(base64.b64decode(key, validate=True)) != 32 or config.get('public_key') != key:
+            raise ValueError('Missing or mismatched release update key or channel')
     if info is not None:
         assert info['ATIVDistributionVersion']==version
         assert info['CFBundleShortVersionString']==base
         assert info['CFBundleVersion']==(version.split('-dev.')[1] if channel=='development' else base)
         assert info['CFBundleIdentifier']==app_id
         assert info['SUEnableAutomaticChecks'] and info['SUVerifyUpdateBeforeExtraction']
+        if info.get('SUPublicEDKey') != config['public_key'] or info.get('SUAllowsPackageUpdates') is not False:
+            raise ValueError('Unexpected Sparkle public key or installer package policy')
         suffix='latest/download' if channel=='stable' else 'download/development'
-        assert info['SUFeedURL'].endswith(f'{suffix}/appcast-{target}.xml')
+        assert info['SUFeedURL'] == f'https://github.com/tlolabs/ativ/releases/{suffix}/appcast-{target}.xml'
 
 def validate(root,target):
     if target.startswith('macos'):

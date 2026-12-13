@@ -1,8 +1,8 @@
 {
   "buildInputs": [
-    "cryptography==50.0.2",
+    "cryptography==51.0.1",
     "Pillow==13.0.0",
-    "PyYAML==6.0.3"
+    "PyYAML==6.0.4"
   ],
   "lockedRustPackages": [
     {
@@ -34,7 +34,7 @@
       "targets": [
         "all"
       ],
-      "version": "0.2.14"
+      "version": "0.2.15"
     },
     {
       "license": "GPL-3.0-or-later",
@@ -43,7 +43,7 @@
       "targets": [
         "all"
       ],
-      "version": "0.2.14"
+      "version": "0.2.15"
     },
     {
       "license": "GPL-3.0-or-later",
@@ -55,16 +55,19 @@
         "linux-x64",
         "linux-arm64"
       ],
-      "version": "0.2.14"
+      "version": "0.2.15"
     },
     {
       "checksum": "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0",
       "license": "Apache-2.0 OR MIT",
       "name": "atomic-waker",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.1.2"
     },
@@ -79,24 +82,44 @@
       "version": "0.3.3"
     },
     {
-      "checksum": "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6",
-      "license": "MIT OR Apache-2.0",
-      "name": "base64",
-      "scope": "required",
+      "checksum": "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8",
+      "license": "ISC AND (Apache-2.0 OR ISC)",
+      "name": "aws-lc-rs",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
-      "version": "0.22.1"
+      "version": "1.20.0"
+    },
+    {
+      "checksum": "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563",
+      "license": "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)",
+      "name": "aws-lc-sys",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.48.0"
     },
     {
       "checksum": "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5",
       "license": "MIT OR Apache-2.0",
       "name": "base64",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.23.1"
     },
@@ -134,7 +157,7 @@
       "version": "1.1.1"
     },
     {
-      "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+      "checksum": "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7",
       "license": "MIT OR Apache-2.0",
       "name": "block-buffer",
       "scope": "required",
@@ -142,18 +165,7 @@
       "targets": [
         "all"
       ],
-      "version": "0.10.4"
-    },
-    {
-      "checksum": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa",
-      "license": "MIT OR Apache-2.0",
-      "name": "block-buffer",
-      "scope": "required",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "targets": [
-        "all"
-      ],
-      "version": "0.12.1"
+      "version": "0.12.2"
     },
     {
       "checksum": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
@@ -181,15 +193,18 @@
       "checksum": "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c",
       "license": "MIT",
       "name": "bytes",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.12.2"
     },
     {
-      "checksum": "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66",
+      "checksum": "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9",
       "license": "MIT OR Apache-2.0",
       "name": "cc",
       "scope": "required",
@@ -197,7 +212,7 @@
       "targets": [
         "all"
       ],
-      "version": "1.12.0"
+      "version": "1.14.0"
     },
     {
       "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
@@ -214,10 +229,13 @@
       "checksum": "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527",
       "license": "MIT",
       "name": "cfg_aliases",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.2.2"
     },
@@ -225,10 +243,13 @@
       "checksum": "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06",
       "license": "MIT OR Apache-2.0",
       "name": "chacha20",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.10.2"
     },
@@ -244,6 +265,20 @@
       "version": "0.1.58"
     },
     {
+      "checksum": "4975c25ba6a0c525b83d1595ce81a38c8fdfe494c9d54a16d4b5509c57f8dc22",
+      "license": "MIT",
+      "name": "combine",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "4.6.10"
+    },
+    {
       "checksum": "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a",
       "license": "Apache-2.0 OR MIT",
       "name": "const-oid",
@@ -255,18 +290,35 @@
       "version": "0.10.3"
     },
     {
-      "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+      "checksum": "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6",
       "license": "MIT OR Apache-2.0",
-      "name": "cpufeatures",
-      "scope": "required",
+      "name": "core-foundation",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
-      "version": "0.2.17"
+      "version": "0.10.1"
     },
     {
-      "checksum": "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566",
+      "checksum": "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b",
+      "license": "MIT OR Apache-2.0",
+      "name": "core-foundation-sys",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.8.7"
+    },
+    {
+      "checksum": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
       "license": "MIT OR Apache-2.0",
       "name": "cpufeatures",
       "scope": "required",
@@ -274,7 +326,7 @@
       "targets": [
         "all"
       ],
-      "version": "0.3.1"
+      "version": "0.3.2"
     },
     {
       "checksum": "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945",
@@ -288,17 +340,6 @@
       "version": "1.5.6"
     },
     {
-      "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
-      "license": "MIT OR Apache-2.0",
-      "name": "crypto-common",
-      "scope": "required",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "targets": [
-        "all"
-      ],
-      "version": "0.1.7"
-    },
-    {
       "checksum": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
       "license": "MIT OR Apache-2.0",
       "name": "crypto-common",
@@ -308,17 +349,6 @@
         "all"
       ],
       "version": "0.2.2"
-    },
-    {
-      "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
-      "license": "MIT OR Apache-2.0",
-      "name": "digest",
-      "scope": "required",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "targets": [
-        "all"
-      ],
-      "version": "0.10.7"
     },
     {
       "checksum": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
@@ -335,12 +365,29 @@
       "checksum": "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8",
       "license": "MIT OR Apache-2.0",
       "name": "displaydoc",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.2.7"
+    },
+    {
+      "checksum": "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813",
+      "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+      "name": "dunce",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "1.0.5"
     },
     {
       "checksum": "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826",
@@ -387,7 +434,7 @@
       "version": "0.3.7"
     },
     {
-      "checksum": "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8",
+      "checksum": "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1",
       "license": "MIT OR Apache-2.0",
       "name": "find-msvc-tools",
       "scope": "required",
@@ -395,7 +442,7 @@
       "targets": [
         "all"
       ],
-      "version": "0.1.16"
+      "version": "0.1.18"
     },
     {
       "checksum": "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4",
@@ -412,10 +459,13 @@
       "checksum": "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e",
       "license": "MIT OR Apache-2.0",
       "name": "form_urlencoded",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.2.3"
     },
@@ -445,10 +495,13 @@
       "checksum": "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4",
       "license": "MIT OR Apache-2.0",
       "name": "futures-channel",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.3.34"
     },
@@ -519,29 +572,21 @@
       "version": "2.3.0"
     },
     {
-      "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
-      "license": "MIT",
-      "name": "generic-array",
-      "scope": "required",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "targets": [
-        "all"
-      ],
-      "version": "0.14.7"
-    },
-    {
       "checksum": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
       "license": "MIT OR Apache-2.0",
       "name": "getrandom",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.2.17"
     },
     {
-      "checksum": "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099",
+      "checksum": "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f",
       "license": "MIT OR Apache-2.0",
       "name": "getrandom",
       "scope": "required",
@@ -549,7 +594,7 @@
       "targets": [
         "all"
       ],
-      "version": "0.4.3"
+      "version": "0.4.4"
     },
     {
       "checksum": "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc",
@@ -563,24 +608,30 @@
       "version": "0.17.2"
     },
     {
-      "checksum": "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0",
+      "checksum": "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05",
       "license": "MIT OR Apache-2.0",
       "name": "http",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "checksum": "ca2a8f2913ee65f60facd6a5905613afaa448497a0230cc41ce022d93290bc2c",
       "license": "MIT",
       "name": "http-body",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.1.0"
     },
@@ -588,10 +639,13 @@
       "checksum": "23169fe34a5fbcdd3f3862e78fb9b6fccd5f02a6dc6f732547005d45631ce71c",
       "license": "MIT",
       "name": "http-body-util",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.1.5"
     },
@@ -599,15 +653,18 @@
       "checksum": "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87",
       "license": "MIT OR Apache-2.0",
       "name": "httparse",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.10.1"
     },
     {
-      "checksum": "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17",
+      "checksum": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89",
       "license": "MIT OR Apache-2.0",
       "name": "hybrid-array",
       "scope": "required",
@@ -615,10 +672,10 @@
       "targets": [
         "all"
       ],
-      "version": "0.4.15"
+      "version": "0.4.16"
     },
     {
-      "checksum": "229c6ff5584df4c6becbfe00567128bac768c8cd32ebc8a8366bd81ed072e8f3",
+      "checksum": "0b4103e2402359816f712c8d94e2258d6a1af36030e67bdec27448b22526eb0c",
       "license": "MIT",
       "name": "hyper",
       "scope": "required (Windows/Linux only)",
@@ -629,7 +686,7 @@
         "linux-x64",
         "linux-arm64"
       ],
-      "version": "1.13.0"
+      "version": "1.13.1"
     },
     {
       "checksum": "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53",
@@ -646,7 +703,7 @@
       "version": "0.27.10"
     },
     {
-      "checksum": "ddc03d96684f9226b8a787cdb71488417b53ab5ea8fdb1dac946cb9431cc8bff",
+      "checksum": "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
       "license": "MIT",
       "name": "hyper-util",
       "scope": "required (Windows/Linux only)",
@@ -657,16 +714,19 @@
         "linux-x64",
         "linux-arm64"
       ],
-      "version": "0.1.21"
+      "version": "0.1.22"
     },
     {
       "checksum": "fe090a42a0d3140fed8c63263ed1fecc02422cb2f4bfe55cd8de2de1b8e105dd",
       "license": "Unicode-3.0",
       "name": "icu_collections",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.4.0"
     },
@@ -674,10 +734,13 @@
       "checksum": "25d29b57c17c6528d0dc4c2141cfa2d08200465acb537a3909c8b9b8a4a984c0",
       "license": "Unicode-3.0",
       "name": "icu_locale_core",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.4.0"
     },
@@ -685,10 +748,13 @@
       "checksum": "404a3b8c486f205c87fe7f23ab6894d84a4ad76d6e4671ae1981ba7def87c599",
       "license": "Unicode-3.0",
       "name": "icu_normalizer",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.4.0"
     },
@@ -696,10 +762,13 @@
       "checksum": "20f0088bfb7441f7a37fa0c9e20cb1e9cba1cac6b9ce8cd2a6dc44294f8e8cbc",
       "license": "Unicode-3.0",
       "name": "icu_normalizer_data",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.4.0"
     },
@@ -707,10 +776,13 @@
       "checksum": "2ea83d991c56158f7cf898bf86436c1dfe7c07ee82fe88951f2695c9f37a379f",
       "license": "Unicode-3.0",
       "name": "icu_properties",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.4.0"
     },
@@ -718,10 +790,13 @@
       "checksum": "b98f29af82d02b163fe50161388350e743bb3107cc8e8c2f7314cb505faddfcf",
       "license": "Unicode-3.0",
       "name": "icu_properties_data",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.4.0"
     },
@@ -729,10 +804,13 @@
       "checksum": "413099315636c588ee8f011190b329b971a09a8fae9d157e01dcae8379468514",
       "license": "Unicode-3.0",
       "name": "icu_provider",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.4.0"
     },
@@ -740,10 +818,13 @@
       "checksum": "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de",
       "license": "MIT OR Apache-2.0",
       "name": "idna",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.1.0"
     },
@@ -751,15 +832,18 @@
       "checksum": "cb68373c0d6620ef8105e855e7745e18b0d00d3bdb07fb532e434244cdb9a714",
       "license": "Apache-2.0 OR MIT",
       "name": "idna_adapter",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.2.2"
     },
     {
-      "checksum": "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855",
+      "checksum": "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78",
       "license": "Apache-2.0 OR MIT",
       "name": "indexmap",
       "scope": "required",
@@ -767,18 +851,21 @@
       "targets": [
         "all"
       ],
-      "version": "2.14.2"
+      "version": "2.15.0"
     },
     {
-      "checksum": "791930b43c0d5973160d90a8f3894509f2b273430f5c5c73b668636d0287c5c0",
+      "checksum": "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433",
       "license": "MIT OR Apache-2.0",
       "name": "ipnet",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
-      "version": "2.12.2"
+      "version": "2.12.3"
     },
     {
       "checksum": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
@@ -790,6 +877,73 @@
         "all"
       ],
       "version": "1.0.19"
+    },
+    {
+      "checksum": "5efd9a482cf3a427f00d6b35f14332adc7902ce91efb778580e180ff90fa3498",
+      "license": "MIT OR Apache-2.0",
+      "name": "jni",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.22.4"
+    },
+    {
+      "checksum": "a00109accc170f0bdb141fed3e393c565b6f5e072365c3bd58f5b062591560a3",
+      "license": "MIT OR Apache-2.0",
+      "name": "jni-macros",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.22.4"
+    },
+    {
+      "checksum": "c6377a88cb3910bee9b0fa88d4f42e1d2da8e79915598f65fb0c7ee14c878af2",
+      "license": "MIT OR Apache-2.0",
+      "name": "jni-sys",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.4.1"
+    },
+    {
+      "checksum": "38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264",
+      "license": "MIT OR Apache-2.0",
+      "name": "jni-sys-macros",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.4.1"
+    },
+    {
+      "checksum": "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3",
+      "license": "MIT OR Apache-2.0",
+      "name": "jobserver",
+      "scope": "required",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "all"
+      ],
+      "version": "0.1.35"
     },
     {
       "checksum": "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
@@ -850,10 +1004,13 @@
       "checksum": "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae",
       "license": "Unicode-3.0",
       "name": "litemap",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.8.3"
     },
@@ -872,15 +1029,18 @@
       "checksum": "4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f",
       "license": "MIT OR Apache-2.0 OR Zlib",
       "name": "lru-slab",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.1.3"
     },
     {
-      "checksum": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+      "checksum": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36",
       "license": "Unlicense OR MIT",
       "name": "memchr",
       "scope": "required",
@@ -888,7 +1048,7 @@
       "targets": [
         "all"
       ],
-      "version": "2.8.3"
+      "version": "2.8.4"
     },
     {
       "checksum": "1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316",
@@ -913,15 +1073,18 @@
       "version": "0.9.1"
     },
     {
-      "checksum": "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a",
+      "checksum": "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b",
       "license": "MIT",
       "name": "mio",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
-      "version": "1.2.5"
+      "version": "1.2.6"
     },
     {
       "checksum": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
@@ -933,6 +1096,20 @@
         "all"
       ],
       "version": "1.21.4"
+    },
+    {
+      "checksum": "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1",
+      "license": "MIT OR Apache-2.0",
+      "name": "openssl-probe",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.2.2"
     },
     {
       "checksum": "26c613f0f566526a647c7473f6a8556dbce22c91b13485ee4b4ec7ab648e4973",
@@ -949,15 +1126,18 @@
       "checksum": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220",
       "license": "MIT OR Apache-2.0",
       "name": "percent-encoding",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.3.2"
     },
     {
-      "checksum": "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752",
+      "checksum": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
       "license": "Apache-2.0 OR MIT",
       "name": "pin-project-lite",
       "scope": "required",
@@ -965,7 +1145,21 @@
       "targets": [
         "all"
       ],
-      "version": "0.2.18"
+      "version": "0.2.19"
+    },
+    {
+      "checksum": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548",
+      "license": "MIT OR Apache-2.0",
+      "name": "pkg-config",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.3.34"
     },
     {
       "checksum": "82151a2fc869e011c153adc57cf2789ccb8d9906ce52c0b39a6b5697749d7526",
@@ -982,10 +1176,13 @@
       "checksum": "d83eb9bc6d8e5cf568e7a1101d60ee05e81ed50ea106026f3d18deeb046d7661",
       "license": "Unicode-3.0",
       "name": "potential_utf",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.1.6"
     },
@@ -1004,10 +1201,13 @@
       "checksum": "4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11",
       "license": "MIT OR Apache-2.0",
       "name": "quinn",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.11.12"
     },
@@ -1029,10 +1229,13 @@
       "checksum": "af66907df18639dcf4db56ca65490cabc4b27a97dbadd96f2926cca73298f016",
       "license": "MIT OR Apache-2.0",
       "name": "quinn-udp",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.5.16"
     },
@@ -1048,7 +1251,7 @@
       "version": "1.0.47"
     },
     {
-      "checksum": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf",
+      "checksum": "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4",
       "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
       "name": "r-efi",
       "scope": "required",
@@ -1056,7 +1259,7 @@
       "targets": [
         "all"
       ],
-      "version": "6.0.0"
+      "version": "7.2.0"
     },
     {
       "checksum": "dc33ff2d4973d518d823d61aa239014831e521c75da58e3df4840d3f47749d09",
@@ -1070,15 +1273,18 @@
       "version": "0.7.0"
     },
     {
-      "checksum": "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11",
+      "checksum": "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7",
       "license": "MIT OR Apache-2.0",
       "name": "rand",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
-      "version": "0.10.4"
+      "version": "0.10.5"
     },
     {
       "checksum": "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69",
@@ -1095,15 +1301,18 @@
       "checksum": "eb95882a1e14462c69aea9984bb261293ccfe6022ef8de0eda18bd5afb0052df",
       "license": "MIT OR Apache-2.0",
       "name": "rand_pcg",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.10.3"
     },
     {
-      "checksum": "eddd3ca559203180a307f12d114c268abf583f59b03cb906fd0b3ff8646c1147",
+      "checksum": "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
       "license": "MIT OR Apache-2.0",
       "name": "reqwest",
       "scope": "required (Windows/Linux only)",
@@ -1114,7 +1323,7 @@
         "linux-x64",
         "linux-arm64"
       ],
-      "version": "0.12.28"
+      "version": "0.13.5"
     },
     {
       "checksum": "47b34b781b31e5d73e9fbc8689c70551fd1ade9a19e3e28cfec8580a79290cc4",
@@ -1142,7 +1351,7 @@
       "version": "0.17.14"
     },
     {
-      "checksum": "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d",
+      "checksum": "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336",
       "license": "Apache-2.0 OR MIT",
       "name": "rustc-hash",
       "scope": "required",
@@ -1150,7 +1359,21 @@
       "targets": [
         "all"
       ],
-      "version": "2.1.3"
+      "version": "2.1.4"
+    },
+    {
+      "checksum": "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92",
+      "license": "MIT OR Apache-2.0",
+      "name": "rustc_version",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.4.1"
     },
     {
       "checksum": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
@@ -1164,7 +1387,7 @@
       "version": "1.1.6"
     },
     {
-      "checksum": "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf",
+      "checksum": "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f",
       "license": "Apache-2.0 OR ISC OR MIT",
       "name": "rustls",
       "scope": "required (Windows/Linux only)",
@@ -1175,7 +1398,21 @@
         "linux-x64",
         "linux-arm64"
       ],
-      "version": "0.23.46"
+      "version": "0.23.49"
+    },
+    {
+      "checksum": "4a073f5dc7469f984c52ad2752b63b0807745133b6de880b7b64c1ac4c48aec4",
+      "license": "Apache-2.0 OR ISC OR MIT",
+      "name": "rustls-native-certs",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.8.5"
     },
     {
       "checksum": "102f35f7de7b06d8c61f1cff6592f5253e0dea431c74867aad5dfd70f44663fb",
@@ -1190,6 +1427,34 @@
         "linux-arm64"
       ],
       "version": "1.16.0"
+    },
+    {
+      "checksum": "1167586491e2b18b8bfbb293e8180ec17c201c4f076d7cb3070ca964e7598f98",
+      "license": "MIT OR Apache-2.0",
+      "name": "rustls-platform-verifier",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.7.1"
+    },
+    {
+      "checksum": "eec689c0bc40ff2458a5977b6619cb718087084a18e02a131c599b62d05e1a5f",
+      "license": "MIT OR Apache-2.0",
+      "name": "rustls-platform-verifier-android",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.2.0"
     },
     {
       "checksum": "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5",
@@ -1217,17 +1482,6 @@
       "version": "1.0.23"
     },
     {
-      "checksum": "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f",
-      "license": "Apache-2.0 OR BSL-1.0",
-      "name": "ryu",
-      "scope": "required",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "targets": [
-        "all"
-      ],
-      "version": "1.0.23"
-    },
-    {
       "checksum": "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502",
       "license": "Unlicense OR MIT",
       "name": "same-file",
@@ -1239,18 +1493,63 @@
       "version": "1.0.6"
     },
     {
+      "checksum": "9d6a5ee0111f29595ffb95fc780133e0761a4482075b081b45b35a75aa526078",
+      "license": "MIT",
+      "name": "schannel",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.1.31"
+    },
+    {
+      "checksum": "b7f4bc775c73d9a02cde8bf7b2ec4c9d12743edf609006c7facc23998404cd1d",
+      "license": "MIT OR Apache-2.0",
+      "name": "security-framework",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "3.7.0"
+    },
+    {
+      "checksum": "6ce2691df843ecc5d231c0b14ece2acc3efb62c0a398c7e1d875f3983ce020e3",
+      "license": "MIT OR Apache-2.0",
+      "name": "security-framework-sys",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "2.17.0"
+    },
+    {
       "checksum": "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd",
       "license": "MIT OR Apache-2.0",
       "name": "semver",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.0.28"
     },
     {
-      "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+      "checksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
       "license": "MIT OR Apache-2.0",
       "name": "serde",
       "scope": "required",
@@ -1258,10 +1557,10 @@
       "targets": [
         "all"
       ],
-      "version": "1.0.229"
+      "version": "1.0.230"
     },
     {
-      "checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+      "checksum": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
       "license": "MIT OR Apache-2.0",
       "name": "serde_core",
       "scope": "required",
@@ -1269,10 +1568,10 @@
       "targets": [
         "all"
       ],
-      "version": "1.0.229"
+      "version": "1.0.230"
     },
     {
-      "checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+      "checksum": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
       "license": "MIT OR Apache-2.0",
       "name": "serde_derive",
       "scope": "required",
@@ -1280,10 +1579,10 @@
       "targets": [
         "all"
       ],
-      "version": "1.0.229"
+      "version": "1.0.230"
     },
     {
-      "checksum": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
+      "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
       "license": "MIT OR Apache-2.0",
       "name": "serde_json",
       "scope": "required",
@@ -1291,7 +1590,7 @@
       "targets": [
         "all"
       ],
-      "version": "1.0.154"
+      "version": "1.0.157"
     },
     {
       "checksum": "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782",
@@ -1305,18 +1604,7 @@
       "version": "1.1.3"
     },
     {
-      "checksum": "d3491c14715ca2294c4d6a88f15e84739788c1d030eed8c110436aafdaa2f3fd",
-      "license": "MIT OR Apache-2.0",
-      "name": "serde_urlencoded",
-      "scope": "required",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "targets": [
-        "all"
-      ],
-      "version": "0.7.1"
-    },
-    {
-      "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+      "checksum": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
       "license": "MIT OR Apache-2.0",
       "name": "sha2",
       "scope": "required",
@@ -1324,18 +1612,7 @@
       "targets": [
         "all"
       ],
-      "version": "0.10.9"
-    },
-    {
-      "checksum": "5b0e5c7d67bc53f435386b2130fdc900488c5703770f6d8a4633060e34288a27",
-      "license": "MIT OR Apache-2.0",
-      "name": "sha2",
-      "scope": "required",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "targets": [
-        "all"
-      ],
-      "version": "0.11.2"
+      "version": "0.11.3"
     },
     {
       "checksum": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
@@ -1360,6 +1637,34 @@
       "version": "0.3.10"
     },
     {
+      "checksum": "51d61a816cde498a2e06c57cadc42c3f2f149eadcaf9e18ab388d4190d683873",
+      "license": "Apache-2.0 OR MIT",
+      "name": "simd_cesu8",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "1.2.1"
+    },
+    {
+      "checksum": "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e",
+      "license": "MIT OR Apache-2.0",
+      "name": "simdutf8",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "0.1.5"
+    },
+    {
       "checksum": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5",
       "license": "MIT",
       "name": "slab",
@@ -1374,32 +1679,41 @@
       "checksum": "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59",
       "license": "MIT OR Apache-2.0",
       "name": "smallvec",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.16.6"
     },
     {
-      "checksum": "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4",
+      "checksum": "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b",
       "license": "MIT OR Apache-2.0",
       "name": "socket2",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
-      "version": "0.6.5"
+      "version": "0.6.7"
     },
     {
       "checksum": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596",
       "license": "MIT OR Apache-2.0",
       "name": "stable_deref_trait",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.2.1"
     },
@@ -1407,10 +1721,13 @@
       "checksum": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292",
       "license": "BSD-3-Clause",
       "name": "subtle",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.6.1"
     },
@@ -1437,24 +1754,30 @@
       "version": "3.0.10"
     },
     {
-      "checksum": "0bf256ce5efdfa370213c1dabab5935a12e49f2c58d15e9eac2870d3b4f27263",
+      "checksum": "38e2e59f9899319b8392d162b49e5c1aa92bea310f46378de43eba6e47f5aebb",
       "license": "Apache-2.0",
       "name": "sync_wrapper",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "checksum": "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02",
       "license": "MIT",
       "name": "synstructure",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.14.0"
     },
@@ -1495,10 +1818,13 @@
       "checksum": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
       "license": "MIT OR Apache-2.0",
       "name": "thiserror",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.0.21"
     },
@@ -1517,10 +1843,13 @@
       "checksum": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
       "license": "MIT OR Apache-2.0",
       "name": "thiserror-impl",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.0.21"
     },
@@ -1528,10 +1857,13 @@
       "checksum": "abc840c238154d58f9e86b2792261edfde565a17696e1cda1a449de27979801a",
       "license": "Unicode-3.0",
       "name": "tinystr",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.8.5"
     },
@@ -1539,10 +1871,13 @@
       "checksum": "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee",
       "license": "Zlib OR Apache-2.0 OR MIT",
       "name": "tinyvec",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.13.3"
     },
@@ -1559,7 +1894,7 @@
       "version": "0.1.0"
     },
     {
-      "checksum": "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3",
+      "checksum": "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312",
       "license": "MIT",
       "name": "tokio",
       "scope": "required (Windows/Linux only)",
@@ -1570,7 +1905,7 @@
         "linux-x64",
         "linux-arm64"
       ],
-      "version": "1.54.1"
+      "version": "1.54.2"
     },
     {
       "checksum": "c9cc2678c2cdd569ef8215e2afd7954ada2ae20b4fdd2c5fe6139a3b02d105db",
@@ -1634,10 +1969,13 @@
       "checksum": "ebe5ef63511595f1344e2d5cfa636d973292adc0eec1f0ad45fae9f0851ab1d4",
       "license": "MIT",
       "name": "tower",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.5.3"
     },
@@ -1645,10 +1983,13 @@
       "checksum": "4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
       "license": "MIT",
       "name": "tower-http",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.6.11"
     },
@@ -1656,10 +1997,13 @@
       "checksum": "121c2a6cda46980bb0fcd1647ffaf6cd3fc79a013de288782836f6df9c48780e",
       "license": "MIT",
       "name": "tower-layer",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.3.3"
     },
@@ -1667,10 +2011,13 @@
       "checksum": "8df9b6e13f2d32c91b9bd719c00d1958837bc7dec474d94952798cc8e69eeec3",
       "license": "MIT",
       "name": "tower-service",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.3.3"
     },
@@ -1678,32 +2025,41 @@
       "checksum": "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100",
       "license": "MIT",
       "name": "tracing",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.1.44"
     },
     {
-      "checksum": "db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a",
+      "checksum": "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f",
       "license": "MIT",
       "name": "tracing-core",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
-      "version": "0.1.36"
+      "version": "0.1.37"
     },
     {
       "checksum": "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b",
       "license": "MIT",
       "name": "try-lock",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.2.5"
     },
@@ -1755,10 +2111,13 @@
       "checksum": "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1",
       "license": "ISC",
       "name": "untrusted",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.9.0"
     },
@@ -1766,10 +2125,13 @@
       "checksum": "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a",
       "license": "MIT OR Apache-2.0",
       "name": "url",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "2.5.9"
     },
@@ -1777,10 +2139,13 @@
       "checksum": "af3bd9d3e571c26fcce9d033b87ea5ab061b8d2ffe9b7a5675d810d68f03edf0",
       "license": "Apache-2.0 OR MIT",
       "name": "utf8_iter",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.1.0"
     },
@@ -1788,32 +2153,41 @@
       "checksum": "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6",
       "license": "Apache-2.0 OR MIT",
       "name": "utf_types",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.0.0"
     },
     {
-      "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
-      "license": "MIT OR Apache-2.0",
-      "name": "version_check",
-      "scope": "required",
+      "checksum": "b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403",
+      "license": "Unlicense OR MIT",
+      "name": "walkdir",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
-      "version": "0.9.5"
+      "version": "2.5.1"
     },
     {
       "checksum": "ec4cdd0dd910afe868b7ef477227d8d538b46b3075031afee8a9f2acb0a2ed0b",
       "license": "MIT",
       "name": "want",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.3.2"
     },
@@ -1821,10 +2195,13 @@
       "checksum": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b",
       "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
       "name": "wasi",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.11.1+wasi-snapshot-preview1"
     },
@@ -1843,10 +2220,13 @@
       "checksum": "5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
       "license": "MIT OR Apache-2.0",
       "name": "wasm-bindgen-futures",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.4.80"
     },
@@ -1887,10 +2267,13 @@
       "checksum": "d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
       "license": "MIT OR Apache-2.0",
       "name": "web-sys",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.3.107"
     },
@@ -1898,12 +2281,29 @@
       "checksum": "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb",
       "license": "MIT OR Apache-2.0",
       "name": "web-time",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.1.0"
+    },
+    {
+      "checksum": "293198dcebfb821155b5092ab94b5a82ff180eddd7241df3bd6e66a4ffd1a585",
+      "license": "CDLA-Permissive-2.0",
+      "name": "webpki-root-certs",
+      "scope": "required (Windows/Linux only)",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "targets": [
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "1.0.12"
     },
     {
       "checksum": "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297",
@@ -1978,10 +2378,13 @@
       "checksum": "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d",
       "license": "MIT OR Apache-2.0",
       "name": "windows-sys",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.52.0"
     },
@@ -2000,10 +2403,13 @@
       "checksum": "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973",
       "license": "MIT OR Apache-2.0",
       "name": "windows-targets",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.52.6"
     },
@@ -2011,10 +2417,13 @@
       "checksum": "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3",
       "license": "MIT OR Apache-2.0",
       "name": "windows_aarch64_gnullvm",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.52.6"
     },
@@ -2022,10 +2431,13 @@
       "checksum": "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469",
       "license": "MIT OR Apache-2.0",
       "name": "windows_aarch64_msvc",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.52.6"
     },
@@ -2033,10 +2445,13 @@
       "checksum": "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b",
       "license": "MIT OR Apache-2.0",
       "name": "windows_i686_gnu",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.52.6"
     },
@@ -2044,10 +2459,13 @@
       "checksum": "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66",
       "license": "MIT OR Apache-2.0",
       "name": "windows_i686_gnullvm",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.52.6"
     },
@@ -2055,10 +2473,13 @@
       "checksum": "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66",
       "license": "MIT OR Apache-2.0",
       "name": "windows_i686_msvc",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.52.6"
     },
@@ -2066,10 +2487,13 @@
       "checksum": "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78",
       "license": "MIT OR Apache-2.0",
       "name": "windows_x86_64_gnu",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.52.6"
     },
@@ -2077,10 +2501,13 @@
       "checksum": "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d",
       "license": "MIT OR Apache-2.0",
       "name": "windows_x86_64_gnullvm",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.52.6"
     },
@@ -2088,10 +2515,13 @@
       "checksum": "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec",
       "license": "MIT OR Apache-2.0",
       "name": "windows_x86_64_msvc",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.52.6"
     },
@@ -2110,10 +2540,13 @@
       "checksum": "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc",
       "license": "Unicode-3.0",
       "name": "writeable",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.6.4"
     },
@@ -2132,10 +2565,13 @@
       "checksum": "417ef3fcf6c300b7dbd25c85531a746931c02ad536f3cf4786ed1e88223340b3",
       "license": "Unicode-3.0",
       "name": "yoke",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.8.4"
     },
@@ -2143,10 +2579,13 @@
       "checksum": "ec8ebde2db3681e8c9980cc27822030e68752690ddfa9473e739aeb4dbde6d71",
       "license": "Unicode-3.0",
       "name": "yoke-derive",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.8.4"
     },
@@ -2154,10 +2593,13 @@
       "checksum": "0ec05a11813ea801ff6d75110ad09cd0824ddba17dfe17128ea0d5f68e6c5272",
       "license": "Unicode-3.0",
       "name": "zerofrom",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.1.8"
     },
@@ -2165,10 +2607,13 @@
       "checksum": "f75b4683f6c7f45248d4d64056a24298c6281e0993356d7d1b4a1a962ef10d4a",
       "license": "Unicode-3.0",
       "name": "zerofrom-derive",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.1.8"
     },
@@ -2176,10 +2621,13 @@
       "checksum": "85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa",
       "license": "Apache-2.0 OR MIT",
       "name": "zeroize",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "1.9.2"
     },
@@ -2187,10 +2635,13 @@
       "checksum": "4ea269c3bd32f0a32c321907a2ae912ba6f4649bb0fc764a15627e99a7095a3f",
       "license": "Unicode-3.0",
       "name": "zerotrie",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.2.5"
     },
@@ -2198,10 +2649,13 @@
       "checksum": "f58a2799cfe9a1670c7ea8edbd52ef8edb93cb37a7f83bf31ba9e35d9dae6a40",
       "license": "Unicode-3.0",
       "name": "zerovec",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.11.9"
     },
@@ -2209,10 +2663,13 @@
       "checksum": "c3743ddbf47738d929cd1ae2e199d40d0162979dfe31aef8ae646d2bf00bf97a",
       "license": "Unicode-3.0",
       "name": "zerovec-derive",
-      "scope": "required",
+      "scope": "required (Windows/Linux only)",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "targets": [
-        "all"
+        "windows-x64",
+        "windows-arm64",
+        "linux-x64",
+        "linux-arm64"
       ],
       "version": "0.11.7"
     },
@@ -2344,7 +2801,7 @@
       "targets": [
         "all"
       ],
-      "version": "0.164"
+      "version": "stable-b35605a"
     },
     {
       "delivery": "shipped",
@@ -2355,7 +2812,7 @@
       "targets": [
         "all"
       ],
-      "version": "3.6"
+      "version": "4.1"
     },
     {
       "delivery": "shipped",
@@ -2366,7 +2823,7 @@
       "targets": [
         "all"
       ],
-      "version": "3.100"
+      "version": "4.0"
     },
     {
       "delivery": "shipped",
@@ -2385,115 +2842,160 @@
       "license": "MIT",
       "name": "Sparkle",
       "scope": "required",
+      "sha256": "34940e60a4f8a0b1c3bcbb8a6ecc15a0708b55d0b667e9a3bfc732df354bb89e",
       "source": "script/prepare_sparkle.sh",
       "targets": [
         "macos-arm64",
         "macos-intel"
       ],
-      "version": "2.10.1"
+      "version": "2.11.0"
     },
     {
       "delivery": "shipped",
-      "description": "Qt 6 Core non-GUI foundation library",
+      "description": "Dynamically linked Qt libraries and plugins",
       "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-      "name": "Qt6Core",
+      "name": "Qt6Core (windows)",
       "scope": "required",
-      "source": "platform/qt/CMakeLists.txt",
-      "targets": [
-        "windows-x64",
-        "windows-arm64",
-        "linux-x64",
-        "linux-arm64"
-      ],
-      "version": "6.8.2"
-    },
-    {
-      "delivery": "shipped",
-      "description": "Qt 6 GUI module and platform abstractions",
-      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-      "name": "Qt6Gui",
-      "scope": "required",
-      "source": "platform/qt/CMakeLists.txt",
-      "targets": [
-        "windows-x64",
-        "windows-arm64",
-        "linux-x64",
-        "linux-arm64"
-      ],
-      "version": "6.8.2"
-    },
-    {
-      "delivery": "shipped",
-      "description": "Qt 6 desktop widget UI library",
-      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-      "name": "Qt6Widgets",
-      "scope": "required",
-      "source": "platform/qt/CMakeLists.txt",
-      "targets": [
-        "windows-x64",
-        "windows-arm64",
-        "linux-x64",
-        "linux-arm64"
-      ],
-      "version": "6.8.2"
-    },
-    {
-      "delivery": "shipped",
-      "description": "Qt Windows platform integration plugin",
-      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-      "name": "Qt6 Platform Plugin (qwindows)",
-      "scope": "required",
-      "source": "platform/qt/CMakeLists.txt",
+      "source": ".github/workflows/weekly-release-smoke.yml",
       "targets": [
         "windows-x64",
         "windows-arm64"
       ],
-      "version": "6.8.2"
+      "version": "6.12.1"
     },
     {
       "delivery": "shipped",
-      "description": "Qt Linux X11 and Wayland platform integration plugins",
+      "description": "Dynamically linked Qt libraries and plugins",
       "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-      "name": "Qt6 Platform Plugins (qxcb, qwayland-generic)",
+      "name": "Qt6Gui (windows)",
       "scope": "required",
-      "source": "platform/qt/CMakeLists.txt",
-      "targets": [
-        "linux-x64",
-        "linux-arm64"
-      ],
-      "version": "6.8.2"
-    },
-    {
-      "delivery": "shipped",
-      "description": "Qt image format plugins",
-      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-      "name": "Qt6 Image Format Plugins (qjpeg, qico, qsvg)",
-      "scope": "required",
-      "source": "platform/qt/CMakeLists.txt",
+      "source": ".github/workflows/weekly-release-smoke.yml",
       "targets": [
         "windows-x64",
-        "windows-arm64",
+        "windows-arm64"
+      ],
+      "version": "6.12.1"
+    },
+    {
+      "delivery": "shipped",
+      "description": "Dynamically linked Qt libraries and plugins",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "name": "Qt6Widgets (windows)",
+      "scope": "required",
+      "source": ".github/workflows/weekly-release-smoke.yml",
+      "targets": [
+        "windows-x64",
+        "windows-arm64"
+      ],
+      "version": "6.12.1"
+    },
+    {
+      "delivery": "shipped",
+      "description": "Dynamically linked Qt libraries and plugins",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "name": "Qt6 Platform Plugins (qwindows) (windows)",
+      "scope": "required",
+      "source": ".github/workflows/weekly-release-smoke.yml",
+      "targets": [
+        "windows-x64",
+        "windows-arm64"
+      ],
+      "version": "6.12.1"
+    },
+    {
+      "delivery": "shipped",
+      "description": "Dynamically linked Qt libraries and plugins",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "name": "Qt6 Image Format Plugins (qjpeg, qico, qsvg) (windows)",
+      "scope": "required",
+      "source": ".github/workflows/weekly-release-smoke.yml",
+      "targets": [
+        "windows-x64",
+        "windows-arm64"
+      ],
+      "version": "6.12.1"
+    },
+    {
+      "delivery": "shipped",
+      "description": "Dynamically linked Qt libraries and plugins",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "name": "Qt6Core (linux)",
+      "scope": "required",
+      "source": ".github/workflows/weekly-release-smoke.yml",
+      "targets": [
         "linux-x64",
         "linux-arm64"
       ],
-      "version": "6.8.2"
+      "version": "6 (distribution qt6-base-dev)"
+    },
+    {
+      "delivery": "shipped",
+      "description": "Dynamically linked Qt libraries and plugins",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "name": "Qt6Gui (linux)",
+      "scope": "required",
+      "source": ".github/workflows/weekly-release-smoke.yml",
+      "targets": [
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "6 (distribution qt6-base-dev)"
+    },
+    {
+      "delivery": "shipped",
+      "description": "Dynamically linked Qt libraries and plugins",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "name": "Qt6Widgets (linux)",
+      "scope": "required",
+      "source": ".github/workflows/weekly-release-smoke.yml",
+      "targets": [
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "6 (distribution qt6-base-dev)"
+    },
+    {
+      "delivery": "shipped",
+      "description": "Dynamically linked Qt libraries and plugins",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "name": "Qt6 Platform Plugins (qxcb, qwayland-generic) (linux)",
+      "scope": "required",
+      "source": ".github/workflows/weekly-release-smoke.yml",
+      "targets": [
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "6 (distribution qt6-base-dev)"
+    },
+    {
+      "delivery": "shipped",
+      "description": "Dynamically linked Qt libraries and plugins",
+      "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "name": "Qt6 Image Format Plugins (qjpeg, qico, qsvg) (linux)",
+      "scope": "required",
+      "source": ".github/workflows/weekly-release-smoke.yml",
+      "targets": [
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "version": "6 (distribution qt6-base-dev)"
     },
     {
       "delivery": "shipped in transcription helper",
-      "description": "Unmodified Apple source exported from the local AVID Core 0.3.3 commit; no upstream publication claimed; original handoff audit is historical",
+      "description": "Apple transcription libraries exported from the pinned AVID Core release",
       "license": "GPL-3.0-or-later",
       "minimumOS": "macOS 14.0",
       "name": "AVID Core Apple transcription snapshot",
-      "revision": "8e27a86ec106028d93130de35a35c0eeda7a9ce3",
+      "revision": "385b976ef9a7441ac88512b8d490933dd820ddf6",
       "scope": "optional",
-      "sha256": "4234053bad548df25c68949265cb32b4052091856e6da6ad2d0710640f8f67ae",
+      "sha256": "25e36ee7d59d5119c2a3736370de792d70ffcdf74205248939f6a875136bb826",
       "source": "vendor/avid-transcription/AVID_CORE_TRANSCRIPTION_SOURCE.tar.gz",
-      "sourceRelease": "v0.3.3",
+      "sourceRelease": "v0.4.7",
       "sourceRepository": "https://github.com/tlolabs/avid-core",
       "targets": [
         "macos-arm64"
       ],
-      "version": "4234053bad548df25c68949265cb32b4052091856e6da6ad2d0710640f8f67ae"
+      "version": "25e36ee7d59d5119c2a3736370de792d70ffcdf74205248939f6a875136bb826"
     },
     {
       "delivery": "shipped in transcription helper",
@@ -2516,13 +3018,13 @@
       "ecosystem": "SwiftPM",
       "minimumOS": "macOS 14.0",
       "name": "eventsource",
-      "revision": "bb4b61273b5a976bb571859c17f903ebc3439df1",
+      "revision": "c3c9534a38895f13a6fd929ea18619c97f889631",
       "scope": "optional",
       "source": "https://github.com/mattt/EventSource.git",
       "targets": [
         "macos-arm64"
       ],
-      "version": "1.6.0"
+      "version": "1.6.1"
     },
     {
       "delivery": "shipped in transcription helper",
@@ -2531,13 +3033,13 @@
       "license": "Apache-2.0",
       "minimumOS": "macOS 14.0",
       "name": "fluidaudio",
-      "revision": "ee78635d23d52379117554ba72358b65a0612447",
+      "revision": "a4a2679591e9c9c2fa73c417f60c5cdc1930bdfb",
       "scope": "optional",
       "source": "https://github.com/FluidInference/FluidAudio.git",
       "targets": [
         "macos-arm64"
       ],
-      "version": "ee78635d23d52379117554ba72358b65a0612447"
+      "version": "a4a2679591e9c9c2fa73c417f60c5cdc1930bdfb"
     },
     {
       "delivery": "shipped in transcription helper",
@@ -2546,13 +3048,13 @@
       "license": "MIT",
       "minimumOS": "macOS 14.0",
       "name": "mlx-audio-swift",
-      "revision": "df2a2546705f50ca267037702a34cd63aa6e35a6",
+      "revision": "ea001a1087a813abd1d73d7267fb9f807bddb319",
       "scope": "optional",
       "source": "https://github.com/Blaizzy/mlx-audio-swift.git",
       "targets": [
         "macos-arm64"
       ],
-      "version": "df2a2546705f50ca267037702a34cd63aa6e35a6"
+      "version": "ea001a1087a813abd1d73d7267fb9f807bddb319"
     },
     {
       "delivery": "shipped in transcription helper",
@@ -2561,13 +3063,13 @@
       "license": "MIT",
       "minimumOS": "macOS 14.0",
       "name": "mlx-swift",
-      "revision": "7ede4fd6d05f63305c1c0ebf4f8c1909a637c574",
+      "revision": "4838dd67987ffb10bfa75005cdf5f8766171d3e8",
       "scope": "optional",
       "source": "https://github.com/ml-explore/mlx-swift.git",
       "targets": [
         "macos-arm64"
       ],
-      "version": "0.33.0"
+      "version": "0.33.1"
     },
     {
       "delivery": "shipped in transcription helper",
@@ -2589,13 +3091,13 @@
       "ecosystem": "SwiftPM",
       "minimumOS": "macOS 14.0",
       "name": "swift-asn1",
-      "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+      "revision": "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
       "scope": "optional",
       "source": "https://github.com/apple/swift-asn1.git",
       "targets": [
         "macos-arm64"
       ],
-      "version": "1.7.4"
+      "version": "1.7.6"
     },
     {
       "delivery": "shipped in transcription helper",
@@ -2603,13 +3105,13 @@
       "ecosystem": "SwiftPM",
       "minimumOS": "macOS 14.0",
       "name": "swift-collections",
-      "revision": "f96b909e1a9e469620bc5037c1e24e00153f376f",
+      "revision": "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
       "scope": "optional",
       "source": "https://github.com/apple/swift-collections.git",
       "targets": [
         "macos-arm64"
       ],
-      "version": "1.7.5"
+      "version": "1.7.7"
     },
     {
       "delivery": "shipped in transcription helper",
@@ -2631,13 +3133,13 @@
       "ecosystem": "SwiftPM",
       "minimumOS": "macOS 14.0",
       "name": "swift-huggingface",
-      "revision": "f0a0cb43cb1b402d2bbf6fb10d8981328c449c48",
+      "revision": "4937896c2202083ddeb7af4396ab6be909c5b572",
       "scope": "optional",
       "source": "https://github.com/huggingface/swift-huggingface.git",
       "targets": [
         "macos-arm64"
       ],
-      "version": "0.13.0"
+      "version": "1.0.2"
     },
     {
       "delivery": "shipped in transcription helper",
@@ -2645,13 +3147,13 @@
       "ecosystem": "SwiftPM",
       "minimumOS": "macOS 14.0",
       "name": "swift-jinja",
-      "revision": "a091d6ae559ee97e904a0f3c2890b21949d0306f",
+      "revision": "6221a38fbf4719ef1b5cfe406eedf38d035edfde",
       "scope": "optional",
       "source": "https://github.com/huggingface/swift-jinja.git",
       "targets": [
         "macos-arm64"
       ],
-      "version": "3.0.0"
+      "version": "3.4.0"
     },
     {
       "delivery": "shipped in transcription helper",
@@ -2701,13 +3203,13 @@
       "ecosystem": "SwiftPM",
       "minimumOS": "macOS 14.0",
       "name": "zstd",
-      "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "revision": "916e8e70b33317d469a41ee837e47317807815c8",
       "scope": "optional",
       "source": "https://github.com/facebook/zstd.git",
       "targets": [
         "macos-arm64"
       ],
-      "version": "1.5.7"
+      "version": "1.6.0"
     }
   ],
   "optionalModelDownloads": [
@@ -2813,7 +3315,7 @@
     }
   ],
   "project": "ATIV",
-  "projectVersion": "0.2.14",
+  "projectVersion": "0.2.15",
   "schema": 1,
   "source": {
     "cargo": "Cargo.lock",

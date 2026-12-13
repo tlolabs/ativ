@@ -19,6 +19,10 @@ struct SettingsView: View {
 
             TextField("Default audio bitrate", text: $audioBitrate)
             TextField("Default frame rate", value: $fps, format: .number)
+
+            if let privacyPolicy = URL(string: "https://github.com/tlolabs/ativ/blob/main/PRIVACY.md") {
+                Link("Privacy Policy", destination: privacyPolicy)
+            }
         }
         .padding(24)
         .frame(minWidth: 380)

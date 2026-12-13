@@ -18,25 +18,49 @@ import uuid
 ROOT = Path(__file__).resolve().parent.parent
 INVENTORY = ROOT / "docs/dependency-inventory.json"
 UUID_NAMESPACE = uuid.UUID("6ba7b810-9dad-11d1-80b4-00c04fd430c8")
-TRANSCRIPTION_BUNDLE_SHA256 = "4234053bad548df25c68949265cb32b4052091856e6da6ad2d0710640f8f67ae"
+TRANSCRIPTION_BUNDLE_SHA256 = "25e36ee7d59d5119c2a3736370de792d70ffcdf74205248939f6a875136bb826"
 
-# Crates that are only compiled into ativ-update (shipped on Windows and Linux, omitted on macOS prod)
-UPDATER_ONLY_CRATES = {
-    "ativ-update",
-    "tlo-updater",
-    "reqwest",
-    "tokio",
-    "tokio-rustls",
-    "hyper",
-    "hyper-rustls",
-    "hyper-util",
-    "rustls",
-    "rustls-pki-types",
-    "rustls-webpki",
-    "webpki-roots",
-    "ring",
-    "quinn-proto",
-}
+
+def locked_dependencies(packages, root):
+    """Walk the locked graph, including version-qualified dependency edges."""
+    by_id = {(p["name"], p["version"]): p for p in packages}
+    by_name = {p["name"]: (p["name"], p["version"]) for p in packages}
+    pending = [by_name[root]]
+    seen = set()
+    while pending:
+        key = pending.pop()
+        if key in seen:
+            continue
+        seen.add(key)
+        for edge in by_id[key].get("dependencies", []):
+            parts = edge.split()
+            pending.append(by_name[edge] if len(parts) == 1 else (parts[0], parts[1]))
+    return seen
+
+
+def qt_inputs():
+    source = ".github/workflows/weekly-release-smoke.yml"
+    workflow = (ROOT / source).read_text()
+    step = workflow.partition("uses: jurplel/install-qt-action@")[2].split("\n      - ", 1)[0]
+    match = re.search(r"""^\s+version: ['"]([0-9.]+)['"]$""", step, re.M)
+    if not match:
+        raise ValueError("Windows Qt version missing from weekly workflow")
+    for platform, version, plugin in (
+        ("windows", match[1], "qwindows"),
+        ("linux", "6 (distribution qt6-base-dev)", "qxcb, qwayland-generic"),
+    ):
+        for module in ("Core", "Gui", "Widgets", f" Platform Plugins ({plugin})",
+                       " Image Format Plugins (qjpeg, qico, qsvg)"):
+            yield {
+                "name": f"Qt6{module} ({platform})",
+                "version": version,
+                "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+                "source": source,
+                "scope": "required",
+                "delivery": "shipped",
+                "targets": [f"{platform}-x64", f"{platform}-arm64"],
+                "description": "Dynamically linked Qt libraries and plugins",
+            }
 
 
 def normalize_license(license_str):
@@ -82,6 +106,10 @@ def transcription_inventory():
         catalog_path = "apple/AVIDTranscription/Sources/AVIDTranscription/Resources/models.json"
         catalog = read_json(catalog_path)
 
+    helper = json.loads((ROOT / "platform/transcription-helper/Package.resolved").read_text())
+    if pins != helper["pins"]:
+        raise ValueError("Transcription helper pins differ from the verified Core SDK lock")
+
     feature = {
         "scope": "optional",
         "delivery": "shipped in transcription helper",
@@ -98,7 +126,7 @@ def transcription_inventory():
         "revision": manifest["source_revision"],
         "sourceRelease": manifest["source_release_tag"],
         "sourceRepository": manifest["repository"],
-        "description": "Unmodified Apple source exported from the local AVID Core 0.3.3 commit; no upstream publication claimed; original handoff audit is historical",
+        "description": "Apple transcription libraries exported from the pinned AVID Core release",
     }]
     # Direct licenses are established by the frozen THIRD_PARTY_NOTICES.md.
     # Transitive license texts are collected from their pinned build checkouts by packaging.
@@ -153,6 +181,8 @@ def inventory():
     except (OSError, subprocess.CalledProcessError):
         pass
 
+    graph = cargo["package"]
+    updater_only = locked_dependencies(graph, "ativ-update") - locked_dependencies(graph, "ativ-engine")
     packages = []
     for package in cargo["package"]:
         item = {"name": package["name"], "version": package["version"]}
@@ -163,7 +193,7 @@ def inventory():
         if raw_license:
             item["license"] = normalize_license(raw_license)
         # Identify whether crate is shipped across all platforms or updater-only
-        if package["name"] in UPDATER_ONLY_CRATES:
+        if (package["name"], package["version"]) in updater_only:
             item["targets"] = ["windows-x64", "windows-arm64", "linux-x64", "linux-arm64"]
             item["scope"] = "required (Windows/Linux only)"
         else:
@@ -172,6 +202,14 @@ def inventory():
         packages.append(item)
     packages.sort(key=lambda p: (p["name"], p["version"], p.get("source", "")))
 
+    core = ROOT / "vendor/avid-core"
+    crate = json.loads((core / "source-manifest.json").read_text())["crate_directory"]
+    spec = (core / crate / "runtime/ffmpeg/spec.json").read_bytes()
+    spec_hash = hashlib.sha256(spec).hexdigest()
+    if any(record["spec_sha256"] != spec_hash for record in ffmpeg["targets"].values()):
+        raise ValueError("Platform runtime pins do not match the vendored FFmpeg specification")
+    codecs = json.loads(spec)["dependencies"]
+    sparkle = (ROOT / "script/prepare_sparkle.sh").read_text()
     native_inputs = [
         {
             "name": "AVID Core FFmpeg runtime",
@@ -195,7 +233,7 @@ def inventory():
         } for target, record in ffmpeg["targets"].items()),
         {
             "name": "x264",
-            "version": "0.164",
+            "version": codecs["x264"]["version"],
             "license": "GPL-2.0-or-later",
             "scope": "required",
             "delivery": "shipped",
@@ -204,7 +242,7 @@ def inventory():
         },
         {
             "name": "x265",
-            "version": "3.6",
+            "version": codecs["x265"]["version"],
             "license": "GPL-2.0-or-later",
             "scope": "required",
             "delivery": "shipped",
@@ -213,7 +251,7 @@ def inventory():
         },
         {
             "name": "LAME",
-            "version": "3.100",
+            "version": codecs["lame"]["version"],
             "license": "LGPL-2.0-or-later",
             "scope": "required",
             "delivery": "shipped",
@@ -222,7 +260,7 @@ def inventory():
         },
         {
             "name": "zlib",
-            "version": "1.3.1",
+            "version": codecs["zlib"]["version"],
             "license": "Zlib",
             "scope": "required",
             "delivery": "shipped",
@@ -231,7 +269,8 @@ def inventory():
         },
         {
             "name": "Sparkle",
-            "version": "2.10.1",
+            "version": re.search(r"^VERSION=([0-9.]+)$", sparkle, re.M)[1],
+            "sha256": re.search(r"^SHA256=([a-f0-9]{64})$", sparkle, re.M)[1],
             "license": "MIT",
             "source": "script/prepare_sparkle.sh",
             "scope": "required",
@@ -239,66 +278,7 @@ def inventory():
             "targets": ["macos-arm64", "macos-intel"],
             "description": "macOS software update framework",
         },
-        {
-            "name": "Qt6Core",
-            "version": "6.8.2",
-            "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-            "source": "platform/qt/CMakeLists.txt",
-            "scope": "required",
-            "delivery": "shipped",
-            "targets": ["windows-x64", "windows-arm64", "linux-x64", "linux-arm64"],
-            "description": "Qt 6 Core non-GUI foundation library",
-        },
-        {
-            "name": "Qt6Gui",
-            "version": "6.8.2",
-            "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-            "source": "platform/qt/CMakeLists.txt",
-            "scope": "required",
-            "delivery": "shipped",
-            "targets": ["windows-x64", "windows-arm64", "linux-x64", "linux-arm64"],
-            "description": "Qt 6 GUI module and platform abstractions",
-        },
-        {
-            "name": "Qt6Widgets",
-            "version": "6.8.2",
-            "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-            "source": "platform/qt/CMakeLists.txt",
-            "scope": "required",
-            "delivery": "shipped",
-            "targets": ["windows-x64", "windows-arm64", "linux-x64", "linux-arm64"],
-            "description": "Qt 6 desktop widget UI library",
-        },
-        {
-            "name": "Qt6 Platform Plugin (qwindows)",
-            "version": "6.8.2",
-            "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-            "source": "platform/qt/CMakeLists.txt",
-            "scope": "required",
-            "delivery": "shipped",
-            "targets": ["windows-x64", "windows-arm64"],
-            "description": "Qt Windows platform integration plugin",
-        },
-        {
-            "name": "Qt6 Platform Plugins (qxcb, qwayland-generic)",
-            "version": "6.8.2",
-            "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-            "source": "platform/qt/CMakeLists.txt",
-            "scope": "required",
-            "delivery": "shipped",
-            "targets": ["linux-x64", "linux-arm64"],
-            "description": "Qt Linux X11 and Wayland platform integration plugins",
-        },
-        {
-            "name": "Qt6 Image Format Plugins (qjpeg, qico, qsvg)",
-            "version": "6.8.2",
-            "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-            "source": "platform/qt/CMakeLists.txt",
-            "scope": "required",
-            "delivery": "shipped",
-            "targets": ["windows-x64", "windows-arm64", "linux-x64", "linux-arm64"],
-            "description": "Qt image format plugins",
-        },
+        *qt_inputs(),
     ]
     transcription_inputs, model_downloads = transcription_inventory()
     native_inputs.extend(transcription_inputs)
