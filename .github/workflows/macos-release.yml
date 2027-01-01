@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   release:
-    uses: tlolabs/ativ/.github/workflows/macos-release-core.yml@e7f8a043f459cfb33e17758cbd7bfd8889b97886
+    uses: tlolabs/ativ/.github/workflows/macos-release-core.yml@32f63d01cdd711c27196fb7e2babbeca41a4373e
     with:
       draft_id: ${{ inputs.draft_id }}
       receipt_sha256: ${{ inputs.receipt_sha256 }}
